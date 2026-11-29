@@ -33,7 +33,7 @@ ap.add_argument("--only-post", action="store_true")
 ap.add_argument("--ambience", action="store_true", help="add per-set ambience beds (off by default: user 2026-11-18)")
 ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
 ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
-ap.add_argument("--music-db", default="21", help="music bed level under the voice, dB")
+ap.add_argument("--music-db", default="21", help="music bed level under the voice, dB (off = no music, sound effects only)")
 args = ap.parse_args()
 clip = os.path.abspath(args.clip)
 
