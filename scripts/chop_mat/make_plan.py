@@ -47,9 +47,9 @@ CLASS = ["kai", "ben", "mia", "lily", "milo"]
 beat("Ở thị trấn này, ai chớp mắt trong ảnh lớp sẽ biến mất mãi mãi.", SF,
      place=dict(row(CLASS), tach=TACH),
      do=[{"who": "mia", "do": "face", "face": "sleep", "at": 0},
-         {"who": "tach", "do": "photo", "at": 0.15, "face": "smug"},
-         {"who": "mia", "do": "vanish", "at": 0.2},
-         {"who": "kai", "do": "fall_back", "at": 0.5, "face": "terror"},
+         {"who": "tach", "do": "photo", "at": 0.5, "face": "smug"},
+         {"who": "mia", "do": "vanish", "at": 0.55},
+         {"who": "kai", "do": "fall_back", "at": 0.65, "face": "terror"},
          {"who": "lily", "do": "backwards", "dist": 2.5, "dur": 0.8, "at": 0.3},
          {"who": "lily", "do": "face", "face": "terror", "at": 0.3},
          {"who": "ben", "do": "face", "face": "sleep", "at": "w5"},
@@ -62,7 +62,7 @@ beat("Ở thị trấn này, ai chớp mắt trong ảnh lớp sẽ biến mất
 beat("Năm ngoái, Tèo hắt xì đúng lúc đèn nháy.", SF,
      place=dict(row(["kai", "teo", "lily"], xs=[-3.9, 0, 3.9]), tach=TACH),
      do=[{"who": "teo", "do": "face", "face": "pain", "at": "w2"},
-         {"who": "teo", "do": "pose", "pose": "hands_on_face", "face": "scream", "at": "w4"},
+         {"who": "teo", "do": "shock", "face": "scream", "at": "w4"},
          {"who": "teo", "do": "face", "face": "sleep", "at": "w5"},
          {"who": "tach", "do": "photo", "at": "w7", "face": "smug"}],
      shots=[M("teo", 0), M("teo", "w4", "close"), M("tach", "w6", az=-35)])
@@ -70,8 +70,8 @@ beat("Năm ngoái, Tèo hắt xì đúng lúc đèn nháy.", SF,
 beat("Tách!", SF,
      place=dict(row(["kai", "teo", "lily"], xs=[-3.9, 0, 3.9]), tach=TACH),
      do=[{"who": "teo", "do": "face", "face": "sleep", "at": 0},
-         {"who": "teo", "do": "vanish", "at": 0.1}],
-     shots=[M("teo", 0, "close", punch=0.1)])
+         {"who": "teo", "do": "vanish", "at": 0.3}],
+     shots=[M("teo", 0, "close", punch=0.3)])
 # 3 gone
 beat("Mất.", SF,
      place=row(["kai", None, "lily"], xs=[-3.9, 0, 3.9]),
@@ -118,7 +118,7 @@ beat("Năm nào Bông, bạn thân tôi, cũng đứng cạnh, banh mắt tôi r
          {"who": "bong", "do": "pose", "pose": "hold_forward", "face": "smug", "at": "w10", "keep": True},
          {"who": "su", "do": "turn", "yaw": 40, "at": "w9"},
          {"who": "su", "do": "face", "face": "shock", "at": "w11"}],
-     shots=[M("bong", 0, az=10), M("bong", "w6", "wide", world_az=True), M(["su", "bong"], "w10", "medium", world_az=True),
+     shots=[M("bong", 0, az=10), M("bong", "w6", "medium", follow=True), M(["su", "bong"], "w10", "medium", world_az=True),
             M("su", "w13", "close", az=-25)])
 # 10 one more rule
 beat("À, còn một luật nữa.", SF, place={"su": [0, 1.5, 0]},
@@ -190,7 +190,7 @@ beat("Chỗ Bông đứng trống trơn.", SF,
      do=[{"who": "su", "do": "turn", "yaw": 40, "at": 0},
          {"who": "su", "do": "face", "face": "terror", "at": "w1"},
          {"who": "su", "do": "pose", "pose": "hands_on_head", "face": "scream", "at": "w3"}],
-     shots=[M(["kai", "su"], 0, "medium", world_az=True), M("su", "w3", "close")])
+     shots=[M("su", 0, "medium", az=-10, world_az=True), M("su", "w3", "close")])
 # 21 I go all over school begging everyone to shut their eyes
 beat("Tôi đi khắp trường xin mọi người nhắm mắt.", HALL,
      place={"su": [-9, 1.5, -90], "kai": [1.5, -2.5, 30], "lily": [5.5, -2.5, -20]},
@@ -211,7 +211,7 @@ beat("Ai cũng lắc đầu.", HALL,
 # 23 what if I vanish?
 beat("Lỡ mình biến mất thì sao?", HALL,
      place={"lily": [5.5, -2.5, -20]},
-     do=[{"who": "lily", "do": "pose", "pose": "hands_on_face", "face": "terror", "at": "w1"}],
+     do=[{"who": "lily", "do": "pose", "pose": "hands_on_head", "face": "terror", "at": "w1"}],
      shots=[M("lily", 0, "close")])
 # 24 I ask the teacher
 beat("Tôi xin cô giáo.", HALL,
@@ -226,7 +226,8 @@ beat("Cô bảo đừng dại.", HALL,
 # 26 I go home and cry on my bed
 beat("Tôi về nhà, nằm khóc.", "bedroom",
      place={"su": [-6, -1, 0]},
-     do=[{"who": "su", "do": "lie", "on": "bed", "face": "cry", "at": 0}])
+     do=[{"who": "su", "do": "lie", "on": "bed", "face": "cry", "at": 0}],
+     shots=[M("su", 0, "medium", "high")])
 # 27 then I remember
 beat("Rồi tôi chợt nhớ ra.", "bedroom",
      place={"su": [-6, -1, 0]},
@@ -258,7 +259,7 @@ beat("Từng đứa một nhắm mắt.", SF,
      followers=[{"leader": "su", "n": 20, "cols": 5, "gap": 4.0, "back": 4.0, "row": 3.4,
                  "face": "sleep", "face_at": "w0", "face_step": 0.05}],
      do=[{"who": "su", "do": "face", "face": "teary", "at": 0}],
-     shots=[M("su", 0, "wide", "high", az=10)])
+     shots=[M("su", 0, "medium", az=10)])
 # 32 then the whole school
 beat("Rồi cả trường.", SF,
      place={"su": [0, 2.5, 0]},
@@ -285,7 +286,7 @@ beat("Tèo quay về.", SF,
      place={"teo": [0, 1.5, 0]},
      do=[{"who": "teo", "do": "show", "poof": True, "at": 0.1},
          {"who": "teo", "do": "face", "face": "joy", "at": 0.15},
-         {"who": "teo", "do": "hop", "at": "w2"}],
+         {"who": "teo", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": "w1"}],
      shots=[M("teo", 0)])
 # 36 the seventeen from next door come back
 beat("Mười bảy đứa lớp bên quay về.", SF,
@@ -312,8 +313,8 @@ beat("Còn chú Tách?", SF, place={"tach": [0, 1.5, 0]},
 # 39 he blinked
 beat("Chú chớp mắt.", SF, place={"tach": [0, 1.5, 0]},
      do=[{"who": "tach", "do": "face", "face": "sleep", "at": "w1"},
-         {"who": "tach", "do": "vanish", "at": "w2+0.15"}],
-     shots=[M("tach", 0, "medium")])
+         {"who": "tach", "do": "vanish", "at": "w2"}],
+     shots=[M("tach", 0, "close")])
 
 for b in B:
     for sg in b.get("signs", []):
