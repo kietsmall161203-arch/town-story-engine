@@ -262,6 +262,13 @@ actor and the distance to the camera.
 - A block of extras stands behind the leader. They walk where he walks, pop in on a cue (`appear`), copy an action
   (`loop`), or turn around one by one and leave (`leave`).
 - Keep n at 40 or fewer per beat (render time). A high wide shot sells "hundreds".
+- `"face": "sleep", "face_at": "w3", "face_step": 0.05` changes every follower's face on a cue, one by one
+  (eyes shut, shock...). Without `face_at` they wear it from the start. Keep `gap` 4.0 / `row` 3.4 so the idle
+  sway never clips, and give follower beats `"life": [0, 0]` (walkers would cut through the block).
+- `{"do": "show", "poof": true, "keep": true}` brings back someone who `vanish`ed, with sparkles and a pop
+  (`keep` keeps their earlier visibility, so they can be on screen before the vanish in the same beat).
+- A word the vocabulary check misreads as English (Vietnamese "run run" = trembling) goes in the beat's
+  `"not_shown": {"run": "why"}`.
 - Pigeons: a turkey with `"style": "pigeon", "scale": 0.35`.
 
 ### Translated versions (dubs)
