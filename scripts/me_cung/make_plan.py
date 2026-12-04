@@ -76,7 +76,7 @@ beat("sẽ không bao giờ trở ra.", HALL,
          {"who": "khoa", "do": "shock", "at": "w2"},
          {"who": "khoa", "do": "hide", "at": "w5+0.25"}],
      sfx=[["poof", "w5+0.25", 0.6]],
-     shots=[M("khoa", 0, "medium", "chest", 10), M("khoa", "w4", "close", "chest", -10)])
+     shots=[M("khoa", 0, "medium", "chest", 10), M("khoa", "w4", "wide", "chest", 0)])
 # 4 the grown-ups warn us
 beat("Người lớn dặn đi dặn lại.", GATE, props=SHUT,
      place={"ba_minh": [-4.5, -1, 55], "me_hoa": [-1.5, -4, 40], "bi": [3, 1, -55], "mit": [5.8, -1.5, -55]},
@@ -89,7 +89,7 @@ beat("Đừng bao giờ lại gần cổng mê cung.", GATE, props=SHUT, frames=
      place={"ba_minh": [-2, -3, 15]},
      do=[{"who": "ba_minh", "do": "face", "face": "talk", "at": 0},
          {"who": "ba_minh", "do": "point", "xy": [0, -15.5], "at": "w4", "face": "angry"}],
-     shots=[M("ba_minh", 0, "close", "chest", 10), M("prop:gateway", "w5", "wide", "chest", 0)])
+     shots=[M("ba_minh", 0, "close", "chest", 10), M("prop:gateway", "w4", "wide", "chest", 0)])
 # 6 but grandpa told me a secret
 beat("Nhưng ông tôi từng kể một bí mật.", ROOM,
      place={"ong": [-5.9, -3, -90], "su": [-1.5, 1.5, 0]},
@@ -110,7 +110,7 @@ beat("các bức tường sẽ không đuổi theo mình.", HALL,
      place={"ong": [0, 0, 0]}, props=[slab(-12, -19, -8, 0, "w2")],
      do=[{"who": "ong", "do": "backwards", "dist": 4, "dur": 2.4, "at": 0},
          {"who": "ong", "do": "face", "face": "smug", "at": "w4"}],
-     shots=[M("prop:wall", 0, "wide", "chest", 20), M("ong", "w4", "medium", "chest", -10)])
+     shots=[M("ong", 0, "wide", "high", 0), M("ong", "w4", "medium", "chest", -10)])
 # 9 I'm Sú
 beat("Tôi là Sú.", GATE, props=SHUT,
      place={"su": [0, 0, 0]},
@@ -190,7 +190,7 @@ beat("Tôi nghe tiếng đá cọ vào nhau.", HALL,
 beat("Các bức tường đang di chuyển.", HALL,
      place={"su": [0, 3, 0]}, props=[slab(-10, -19, -3, 0, "w5")],
      do=[{"who": "su", "do": "shock", "at": "w2", "face": "scream"}],
-     shots=[M("prop:wall", 0, "wide", "chest", 25), M("su", "w3", "medium", "chest", -10)])
+     shots=[M("su", 0, "wide", "high", 0), M("su", "w3", "medium", "chest", -10)])
 # 22 a dead end
 beat("Một ngõ cụt.", DEAD,
      place={"su": [0, 6, 0]},
@@ -226,7 +226,7 @@ beat("Các bức tường đứng yên.", HALL,
      place={"su": [0, -1, 0]}, props=[slab(-12, -8, -8, 0, 0.1)],
      do=[{"who": "su", "do": "face", "face": "shock", "at": 0},
          {"who": "su", "do": "face", "face": "happy", "at": "w4"}],
-     shots=[M("prop:wall", 0, "wide", "chest", 20), M("su", "w3", "close", "chest", 0)])
+     shots=[M("su", 0, "wide", "high", 0), M("su", "w3", "close", "chest", 0)])
 # 28 at the end, Na curled up, holding the ball, crying
 beat("Ở cuối đường, Na ngồi co ro, ôm quả bóng, khóc thút thít.", DEAD,
      place={"na": [0, 3, 0]},
@@ -297,7 +297,7 @@ beat("Từ hôm đó, Na không bao giờ đá bóng gần mê cung nữa.", PG,
              "path": [[0, 1.2, 3.4, 0], ["w7", 1.2, 3.4, 0], ["w8", 6, 6, 540]]}],
      do=[{"who": "na", "do": "jump", "dx": 0.6, "dy": 0.8, "height": 0.6, "at": "w6"},
          {"who": "na", "do": "face", "face": "joy", "at": 0}],
-     shots=[M("na", 0, "medium", "chest", 15), M("prop:ball", "w7", "medium", "ground", -10)])
+     shots=[M("na", 0, "medium", "chest", 15), M("na", "w7", "wide", "chest", 20)])
 # 38 she only kicks it... backwards
 beat("Na chỉ đá bóng… giật lùi.", PG,
      place={"na": [0, 4, 0], "su": [-5, 2, 30]},
