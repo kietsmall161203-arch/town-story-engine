@@ -299,6 +299,9 @@ the translation runs within about 15 % of the original length.
   - `photo` (camera to the eye, flash; the `target` rises by `lift`).
 - **Characters:** 26 in catalogue clothing. New this video: remy, tess, skye, rosa, milo, ivy, dex. Milo, ivy and dex
   also join the crowd pool. Reuse a few familiar faces per video, but give every new story its own leads.
+- **Vietnamese cast and own faces (2026-12-04):** 21 Vietnamese characters (`tools/make_vn_cast.py`, see
+  CHARACTERS.md) and Sú have their own expression sets. A beat's `"face"` uses the actor's own version (avatar.json
+  `"faces"` folder, or `<avatar>/faces/`) and falls back to `assets/generated/faces`. Same 24 names everywhere.
 
 ### Hand props and belly (2026-11-18)
 

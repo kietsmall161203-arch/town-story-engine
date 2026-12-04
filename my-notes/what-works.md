@@ -11,3 +11,9 @@ Write what worked on your published videos here (views, retention). Claude reads
 - Built by hand: `python tools/make_su.py` (no Roblox needed). Channel pictures: `python tools/su_portrait.py`
   -> `assets/channel/su_portrait.png` (profile picture) and `assets/channel/su_full.png`.
 - In every video, cast Sú as `"su"`. His own face shows when a beat sets no expression.
+
+## Vietnamese cast (made 2026-12-04)
+- Prefer the Vietnamese characters from `python tools/make_vn_cast.py` for everyone except Sú: na (Sú's little
+  sister), bi, tun, mit, tuan, khoa, hung, linh, thao, ba_minh, me_hoa, co_thu, chu_nam, co_lan, anh_duc, chi_mai,
+  chu_bao, ong_noi, ba_noi, ba_ngoai, ong_ngoai. Each has age-matched expression faces.
+- The user likes slow, emotional, suspenseful narration that is easy to follow (short sentences, ~3 syllables/s).
