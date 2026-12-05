@@ -377,6 +377,32 @@ walls with ivy, a real random grid maze, lanterns, moon fills, houses, the tiny 
 - **Cast**: `gary` (long grey beard) and `pizza_guy` (red cap, beard).
 - **Test**: `python bounce/run.py bounce/scenes/gktest.py ...` renders the Gatekeeper.
 
+### Mid-Autumn kit: lanterns, the moon, chú Cuội (2026-12-05)
+
+Built for "Đêm Trung Thu".
+- **Sets** (saved in `render/setlib/`):
+  - `trung_thu`: the town square on Mid-Autumn night. Strings of lanterns hang across it at y -16, -6 and 5
+    (z ~8-9.6), shop-houses ring it, and a huge full moon hangs low behind the stage, so shots from the front at
+    `ground` or `chest` height show it over the rooftops.
+  - `cung_trang`: on the moon. Grey craters, the banyan tree (cây đa) behind the stage on screen-right, a rock seat
+    `"sit", "on": "rock"` at (3, -3), and the Earth low in the sky on screen-left.
+- **Props**:
+  - Held on a stick, with the lantern head out to the side so the face stays clear: `den_ong_sao` (red star
+    lantern), `den_ong_sao_tat` (the same, unlit), `den_long` (round red lantern), `den_long_cu` (an old orange
+    one).
+  - Placed: `den_troi` (sky lantern; give it a path to float up), `tia_sang` (a 60-stud golden beam; grow it with
+    a path scale 0.02 -> 1), `mat_trang` (the moon; scale it up), `cay_da` (banyan tree).
+  - A lantern dropping and going out: show a lit one with a falling path, then hide it and show the unlit one in
+    the same place (see `scripts/trung_thu/make_plan.py` fall_lantern / lying).
+- **Cast**: `cuoi` (chú Cuội, brown áo bà ba).
+- **Flying up to the moon**:
+  - `fly` with a big `h` (40) and a long `dur` (3 s).
+  - Frame the people on the ground with a `ground` shot. Na rises out of the top of the frame toward the moon.
+  - Don't put a flyer in a follow shot, or their head leaves the frame (EDGE).
+- **Shot angles**: a shot's `az` is relative to the first subject's yaw. Give anyone who walks or runs a place yaw
+  equal to their direction of travel (yaw = atan2(-dx, dy); yaw -90 faces +x). Otherwise the camera ends up
+  behind them (BACK). For groups and side-by-side pairs, use `world_az: true`.
+
 ## 4. Render
 
 - **Frame rate:** plan.json `"fps"` (or env `STORY_FPS`) sets frames per second (default 24). Use 60 for smooth
