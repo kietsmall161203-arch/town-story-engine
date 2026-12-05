@@ -34,3 +34,4 @@ Write what worked on your published videos here (views, retention). Claude reads
   (or STORY_FPS=48). Cost: ~80 s setup per segment + ~4.5 s per frame at 720x1280, so ~1.4x the 24 fps time.
   Frame interpolation (ffmpeg minterpolate) was tried and smears limbs and cuts: don't use it.
 - Long renders: one background command may run at most 2 hours, so render in batches with `--segs`.
+- Real speed at 48 fps, 720x1280, 4 samples, jobs 2: about 20 short segments (~37 s of video) per 2 hours. Plan batches of 10 segments.
