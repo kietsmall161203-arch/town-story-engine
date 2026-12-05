@@ -30,7 +30,7 @@ Write what worked on your published videos here (views, retention). Claude reads
 - The session environment "town-story-engine" allows downloads from elevenlabsusercontent.com.
 
 ## Smoothness (2026-12-05)
-- The user found the 24 fps videos "lag lag" (choppy). Render at a higher frame rate: set `"fps": 60` in plan.json
-  (or STORY_FPS=60). Cost: ~80 s setup per segment + ~4.5 s per frame at 720x1280, so ~1.6x the 24 fps time.
+- The user found the 24 fps videos "lag lag" (choppy). The user chose **48 fps** for every video: set `"fps": 48` in plan.json
+  (or STORY_FPS=48). Cost: ~80 s setup per segment + ~4.5 s per frame at 720x1280, so ~1.4x the 24 fps time.
   Frame interpolation (ffmpeg minterpolate) was tried and smears limbs and cuts: don't use it.
 - Long renders: one background command may run at most 2 hours, so render in batches with `--segs`.

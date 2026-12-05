@@ -21,5 +21,6 @@
   "ong_noi":   {"voice_id": "qLk6yIwQI3GT5JfYLzBU", "voice": "Ngoc Ngan - Vietnamese Storyteller (older man)"},
   "ong_ngoai": {"voice_id": "oLR5l8TbWm0sNc5LspDA", "voice": "Thanh - Deep, Calm and Steady"},
   "ba_noi":    {"voice_id": "rHgEo7QBIJi3LUb7TuFF", "voice": "Nhuan Nguyen - Warm & Soothing Storyteller"},
+  "cuoi":      {"voice_id": "s804lHGOgtcZRhiAoPMg", "voice": "Dam - Calm, Friendly, Warm (chu Cuoi, the man in the moon)"},
   "ba_ngoai":  {"voice_id": "zP26U7Qt0ynIx39ovMSh", "voice": "Han Quyen - Warm Tea Hours"}
 }
