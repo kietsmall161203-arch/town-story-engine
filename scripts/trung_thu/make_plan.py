@@ -112,7 +112,7 @@ beat("mình có thể kéo người đó trở về.", TT,
      place={"bi": [-1.6, 0.0, 15], "thao": [1.6, 0.0, -15]}, flying={"bi": 4.0},
      do=[H("thao", "den_long"), {"who": "bi", "do": "land", "dur": 1.0, "at": "w2"}, F("bi", "joy", "w5"),
          F("thao", "joy", "w5"), {"who": "bi", "do": "hug", "to": "thao", "at": "w6"}],
-     shots=[M(["bi", "thao"], 0, "wide", "chest", 0), M(["bi", "thao"], "w5", "medium", "chest", 0)])
+     shots=[M(["bi", "thao"], 0, "medium", "ground", 0, world_az=True), M(["bi", "thao"], "w5", "medium", "chest", 0)])
 # 6 but only before the moon is at its highest
 beat("Nhưng phải trước khi trăng lên cao nhất.", ROOM,
      place={"ba": [-5.0, -2.0, -90], "su": [-1.8, 1.6, -50]},
@@ -173,10 +173,10 @@ beat("Đèn của Na rơi xuống đất.", TT,
 beat("Ngọn nến tắt phụt.", TT,
      place={"na": [0.0, 0.0, 0]},
      props=[lying(0.4, 0.4, "den_ong_sao", "đèn", hide="w3"), lying(0.4, 0.4, show="w3")],
-     frames=[{"name": "đèn tắt", "pos": [1.0, 1.2, 0], "size": [2.4, 2.4, 1.2]}],
+     frames=[{"name": "đèn tắt", "pos": [1.4, 1.8, 0], "size": [3.5, 3.5, 1.0]}],
      do=[F("na", "terror", "w3")],
      sfx=[["ui_pop", "w3", 0.5]],
-     shots=[M("prop:đèn tắt", 0, "close", "ground", 10), M("na", "w3+0.3", "close", "chest", 0)])
+     shots=[M("prop:đèn tắt", 0, "medium", "high", 0, world_az=True), M("na", "w3+0.3", "close", "chest", 0)])
 # 15 Na's feet slowly leave the ground
 beat("Chân Na từ từ rời khỏi mặt đất.", TT,
      place={"na": [0.0, 0.0, 0]}, props=[lying(0.4, 0.4)],
@@ -385,7 +385,7 @@ beat("cả thị trấn cũng thả một chiếc đèn lên trời.", TT,
             sky_lantern(0.0, -10.0, 0.0, 3.4, 6.0, 28.0)],
      do=[{"who": w, "do": "pose", "pose": "both_arms_up", "at": "w3", "face": "joy"} for w in ("bi", "thao", "khoa",
                                                                                              "me_hoa")],
-     shots=[M("prop:đèn trời", 0, "medium", "ground", 0, world_az=True),
+     shots=[M(["prop:đèn trời", "bi", "thao"], 0, "medium", "chest", 0, world_az=True),
             M(["bi", "thao"], "w5", "wide", "ground", 0, world_az=True)])
 # 46 for Cuội
 beat("Cho chú Cuội.", CT,
