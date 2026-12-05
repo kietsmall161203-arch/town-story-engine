@@ -37,9 +37,9 @@ def build(rng, lk):
     night = lk.get("name") != "day"
     plane("tt_grass", -700, -700, 700, 700, 0.0, m["grass"])
     G = Batch("tt_ground")
-    G.box((0, 0.0, 0.04), (76, 44, 0.08), S.tex_mat("tt_plaza", "concrete", tile=12.0, tint="#86685a", tint_mix=0.5, bright=0.7 if night else 0.95, rough=0.9, normal=0.5))
+    G.box((0, 14.0, 0.04), (76, 72, 0.08), S.tex_mat("tt_plaza", "concrete", tile=12.0, tint="#86685a", tint_mix=0.5, bright=0.7 if night else 0.95, rough=0.9, normal=0.5))
     G.box((0, 0.0, 0.05), (30, 18, 0.08), S.tex_mat("tt_plaza_in", "concrete", tile=12.0, tint="#94705e", tint_mix=0.5, bright=0.76 if night else 1.0, rough=0.9, normal=0.5))
-    G.box((0, 60.0, 0.035), (12, 90, 0.07), S.concrete_mat("tt_road", "#6b6460"))
+    G.box((0, 95.0, 0.035), (12, 90, 0.07), S.concrete_mat("tt_road", "#6b6460"))
     G.build(shadows=False)
 
     # shop-houses all around the plaza (behind the stage, the sides and behind the camera)

@@ -106,7 +106,7 @@ beat("Nếu thắp đèn cho người bị kéo đi,", TT,
      do=[F("bi", "terror", 0), H("thao", "den_long", "w1"), F("thao", "worried", 0),
          {"who": "thao", "do": "pose", "pose": {"rarm.swing": 120, "rarm.raise": -6}, "at": "w1", "keep": True}],
      sfx=[["sparkle", "w1", 0.5]],
-     shots=[M(["bi", "thao"], 0, "wide", "ground", 0), M("thao", "w1", "medium", "chest", -10)])
+     shots=[M(["bi", "thao"], 0, "medium", "ground", 0, world_az=True), M(["thao", "bi"], "w1", "medium", "ground", 0, world_az=True)])
 # 5 ...you can bring them back
 beat("mình có thể kéo người đó trở về.", TT,
      place={"bi": [-1.6, 0.0, 15], "thao": [1.6, 0.0, -15]}, flying={"bi": 4.0},
@@ -173,14 +173,15 @@ beat("Đèn của Na rơi xuống đất.", TT,
 beat("Ngọn nến tắt phụt.", TT,
      place={"na": [0.0, 0.0, 0]},
      props=[lying(0.4, 0.4, "den_ong_sao", "đèn", hide="w3"), lying(0.4, 0.4, show="w3")],
+     frames=[{"name": "đèn tắt", "pos": [1.0, 1.2, 0], "size": [2.4, 2.4, 1.2]}],
      do=[F("na", "terror", "w3")],
      sfx=[["ui_pop", "w3", 0.5]],
-     shots=[M("prop:đèn", 0, "close", "ground", 10), M("na", "w3+0.3", "close", "chest", 0)])
+     shots=[M("prop:đèn tắt", 0, "close", "ground", 10), M("na", "w3+0.3", "close", "chest", 0)])
 # 15 Na's feet slowly leave the ground
 beat("Chân Na từ từ rời khỏi mặt đất.", TT,
      place={"na": [0.0, 0.0, 0]}, props=[lying(0.4, 0.4)],
      do=[F("na", "terror", 0), {"who": "na", "do": "fly", "h": 2.2, "dur": 1.4, "at": "w2"}],
-     shots=[M("na", 0, "medium", "ground", 0), M("na", "w5", "wide", "chest", 10)])
+     shots=[M("na", 0, "wide", "ground", 0), M("na", "w5", "wide", "chest", 10)])
 # 16 I grab her hand
 beat("Tôi chụp lấy tay em.", TT,
      place={"na": [0.0, 0.0, 0], "su": [-5.0, -1.2, -100]}, flying={"na": 2.2}, props=[lying(0.4, 0.4)],
@@ -378,13 +379,13 @@ beat("Từ năm đó, đêm Trung Thu nào,", TT,
 # 45 ...the whole town sends one lantern up into the sky
 beat("cả thị trấn cũng thả một chiếc đèn lên trời.", TT,
      place={"me_hoa": [-7.5, -1.5, 30], "bi": [-2.6, 0.0, 10], "thao": [2.6, 0.0, -10], "khoa": [7.5, -1.5, -30]},
-     props=[sky_lantern(-6.0, -5.0, 0.0, 3.4, 5.0, 26.0), sky_lantern(-2.0, -7.0, 0.0, 3.4, 6.5, 24.0, name="đèn2"),
+     props=[sky_lantern(-6.0, -5.0, 0.0, 3.4, 5.0, 26.0, name="đèn6"), sky_lantern(-2.0, -7.0, 0.0, 3.4, 6.5, 24.0, name="đèn2"),
             sky_lantern(3.0, -6.0, 0.0, 3.4, 5.5, 25.0, name="đèn3"), sky_lantern(7.0, -5.0, 0.0, 3.4, 7.0, 23.0,
                                                                                 name="đèn4"),
-            sky_lantern(0.0, -10.0, 0.0, 3.4, 8.0, 28.0, name="đèn5")],
+            sky_lantern(0.0, -10.0, 0.0, 3.4, 6.0, 28.0)],
      do=[{"who": w, "do": "pose", "pose": "both_arms_up", "at": "w3", "face": "joy"} for w in ("bi", "thao", "khoa",
                                                                                              "me_hoa")],
-     shots=[M("prop:đèn trời", 0, "wide", "ground", 0, world_az=True),
+     shots=[M("prop:đèn trời", 0, "medium", "ground", 0, world_az=True),
             M(["bi", "thao"], "w5", "wide", "ground", 0, world_az=True)])
 # 46 for Cuội
 beat("Cho chú Cuội.", CT,
