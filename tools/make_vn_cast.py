@@ -106,6 +106,10 @@ CAST = {
                     hair=[("principal", 0, BLACK)],
                     top=dict(style="shirt", color="#7C8A4A"),
                     bottom=dict(style="slacks", color="#5E6B35", shoes="#1B1B1B")),
+    "cuoi": dict(role="Chú Cuội, chàng tiều phu sống trên cung trăng (áo nâu)", h=1.18, skin="tan", face="man_stubble",
+                 hair=[("dad", 0, BLACK)],
+                 top=dict(style="ao_ba_ba", color="#6D4C41", trim="#3E2723"),
+                 bottom=dict(style="slacks", color="#3E3A36", shoes="#2B1E16")),
     # grandparents
     "ong_noi": dict(role="Ông Nội, ông cụ 75 tuổi", h=1.12, skin="warm", face="old_man",
                     hair=[("teacher", 0, GREY), ("teacher", 1, None)],
