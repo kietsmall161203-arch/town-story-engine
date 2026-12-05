@@ -25,6 +25,7 @@ PACKAGES = [  # (import name, pip name, what it is for)
     ("soundfile", "soundfile", "sound files"),
     ("pocketsphinx", "pocketsphinx", "lines the captions up with the voice"),
     ("edge_tts", "edge-tts", "the free voice"),
+    ("fontTools", "fonttools", "captions in languages with accents, like Vietnamese"),
 ]
 
 problems = []

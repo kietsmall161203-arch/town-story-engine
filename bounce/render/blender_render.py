@@ -115,12 +115,27 @@ bsets.finish(LOOK)
 
 # ------------------------------------------------------------------ actors
 rigs = {}
+FACE_DIRS = {}      # actor -> folder of that character's own expressions (avatar.json "faces", or <avatar>/faces)
+
+
+def face_dir(adir):
+    try:
+        own = json.load(open(os.path.join(adir, "avatar.json"))).get("faces")
+    except Exception:
+        own = None
+    for d in ([os.path.join(ROOT, own)] if own else []) + [os.path.join(adir, "faces")]:
+        if os.path.isdir(d):
+            return d
+    return None
+
+
 for name, avatar in data["actors"].items():
     cdir = os.path.join(ROOT, "assets", "avatars_classic", avatar)      # real catalogue shirts/pants
     adir = cdir if os.path.isdir(cdir) and not os.environ.get("PAINTED") else os.path.join(ROOT, "assets", "avatars", avatar)
     rig = rbx_import.import_avatar(adir, name)
     rig["root"].rotation_mode = "XYZ"
     rigs[name] = rig
+    FACE_DIRS[name] = face_dir(adir)
     for ob in rig["collection"].objects:
         if ob.type == "MESH":
             ob.visible_shadow = True
@@ -407,11 +422,18 @@ for name, rig in rigs.items():
 face_imgs = {}
 
 
-def face_image(fname):
-    if fname not in face_imgs:
-        p = os.path.join(FACES, fname + ".png")
-        face_imgs[fname] = bpy.data.images.load(p, check_existing=True) if os.path.exists(p) else None
-    return face_imgs[fname]
+def face_image(fname, actor=None):
+    """The actor's own version of an expression if they have one, else the generic face."""
+    key = (FACE_DIRS.get(actor), fname)
+    if key not in face_imgs:
+        img = None
+        for d in ([key[0]] if key[0] else []) + [FACES]:
+            p = os.path.join(d, fname + ".png")
+            if os.path.exists(p):
+                img = bpy.data.images.load(p, check_existing=True)
+                break
+        face_imgs[key] = img
+    return face_imgs[key]
 
 
 # ------------------------------------------------------------------ compositor: bloom + grade
@@ -597,7 +619,7 @@ def _apply_frame(scn, *_):
         fn = st.get("face")
         if name in face_nodes:
             node, orig = face_nodes[name]
-            node.image = (face_image(fn) if fn else None) or orig   # None = the avatar's own face
+            node.image = (face_image(fn, name) if fn else None) or orig   # None = the avatar's own face
     bsets.update_effects(scn.frame_current, data, fr)
     bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
     bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot

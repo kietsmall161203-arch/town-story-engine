@@ -44,6 +44,23 @@ STYLES = {
 WORD_FONTS = [(os.path.join(ROOT, "assets", "fonts", "Fredoka-var.ttf"), (700, 100))] + TITLE_FONTS
 STYLES["word"] = dict(fonts=WORD_FONTS, cap=34.0 / 540, base=0.61, pitch=56 / 960, stroke=5.0 / 540, track=0.0,
                       wrap=0.9, color=(255, 255, 255), pop=True)
+# Fredoka has no Vietnamese letters (ơ, ư, ạ, ố ...): words it can't draw use Baloo 2 ExtraBold (OFL), also rounded.
+VI_FONTS = [(os.path.join(ROOT, "assets", "fonts", "Baloo2-var.ttf"), (800,))]
+STYLES["word_vi"] = dict(STYLES["word"], fonts=VI_FONTS + WORD_FONTS)
+_cmaps = {}
+
+
+def _covers(path, text):
+    if path not in _cmaps:
+        try:
+            from fontTools.ttLib import TTFont
+            _cmaps[path] = set(TTFont(path).getBestCmap())
+        except Exception:
+            _cmaps[path] = None
+    cm = _cmaps[path]
+    return True if cm is None else all(ord(c) in cm for c in text if not c.isspace())
+
+
 _font_cache = {}
 
 
@@ -103,6 +120,13 @@ def _wrap(font, text, track_px, max_w):
 def _layout(img, text, style, baseline_px=None, scale=1.0):
     """-> list of (line, x, baseline_y, font, track_px, stroke) and the last baseline."""
     W, H = img.size
+    import unicodedata
+    text = unicodedata.normalize("NFC", text)
+    if style in ("word", "voice", "scream", "title", "sub", "big") and not _covers(STYLES[style]["fonts"][0][0], text):
+        style = "word_vi" if style == "word" else style
+        if style != "word_vi":
+            STYLES.setdefault(style + "_vi", dict(STYLES[style], fonts=VI_FONTS + STYLES[style]["fonts"]))
+            style = style + "_vi"
     st = STYLES[style]
     cap = st["cap"] * W * scale
     font = _font(style, round(cap * 4) / 4)
