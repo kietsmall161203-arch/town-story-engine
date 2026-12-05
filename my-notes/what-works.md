@@ -28,3 +28,9 @@ Write what worked on your published videos here (views, retention). Claude reads
   `python audio_tools/assemble_voices.py <clip> 0.25` and `python bounce/tools/vo_prep.py <clip> <clip>/script.txt <target> 0.5`
   (short pauses, per the user's 2026-12-05 feedback).
 - The session environment "town-story-engine" allows downloads from elevenlabsusercontent.com.
+
+## Smoothness (2026-12-05)
+- The user found the 24 fps videos "lag lag" (choppy). Render at a higher frame rate: set `"fps": 60` in plan.json
+  (or STORY_FPS=60). Cost: ~80 s setup per segment + ~4.5 s per frame at 720x1280, so ~1.6x the 24 fps time.
+  Frame interpolation (ffmpeg minterpolate) was tried and smears limbs and cuts: don't use it.
+- Long renders: one background command may run at most 2 hours, so render in batches with `--segs`.

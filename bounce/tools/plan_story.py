@@ -73,6 +73,8 @@ class Plan:
     def __init__(self, clip):
         self.clip = clip
         self.p = json.load(open(os.path.join(clip, "plan.json"), encoding="utf8"))
+        global FPS                               # frames per second: plan "fps" (or STORY_FPS), default 24
+        FPS = int(os.environ.get("STORY_FPS") or self.p.get("fps") or FPS)
         tp = os.path.join(clip, "timings.json")
         self.tm = json.load(open(tp)) if os.path.exists(tp) else None
         self._time_beats()
