@@ -1,0 +1,9 @@
+# Cài bằng: pip install -r dich_video/requirements.txt
+numpy
+pillow
+opencv-python-headless
+rapidocr_onnxruntime
+deep-translator
+edge-tts
+imageio-ffmpeg
+gradio

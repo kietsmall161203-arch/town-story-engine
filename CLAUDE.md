@@ -68,3 +68,4 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 | `bounce/render/`, `bounce/render/setlib/` | sets (built-in and saved) |
 | `examples/demo/` | the smallest complete example (script.txt + plan.json) |
 | `assets/` | characters, set models, sounds, textures, fonts |
+| `dich_video/` | separate app: Chinese video -> Vietnamese (erase Chinese text, Vietnamese subs, synced Vietnamese dub). `python dich_video/app.py`; see its README.md |
