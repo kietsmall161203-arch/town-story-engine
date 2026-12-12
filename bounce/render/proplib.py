@@ -740,13 +740,69 @@ def cay_da(k):
         k.sphere(1.0, (x, y, z), rng.choice(("#2f7a35", "#357f3a", "#2b6e31")), scale=(sx, sx, sz), rough=0.9)
 
 
+def _meo(k, fur="#f29a2e", stripe="#c46a12", eyes="glow"):
+    """A blocky orange tabby cat SITTING, facing +y (front). About 1.3 wide, 1.7 deep, 2.1 tall."""
+    k.box((1.15, 1.25, 1.0), (0, -0.15, 0.55), fur, bevel=0.12)                      # haunches
+    k.box((0.95, 0.8, 1.05), (0, 0.25, 1.2), fur, bevel=0.12)                        # chest
+    for x in (-0.25, 0.25):                                                           # front legs + paws
+        k.box((0.3, 0.32, 0.9), (x, 0.5, 0.45), fur, bevel=0.06)
+        k.box((0.34, 0.42, 0.16), (x, 0.58, 0.08), "#fff3e0" if fur != "#111111" else fur, bevel=0.04)
+    k.box((1.0, 0.9, 0.85), (0, 0.4, 1.95), fur, bevel=0.14)                          # head
+    for x in (-0.3, 0.3):                                                             # ears
+        k.prism([(-0.2, 0), (0.2, 0), (0.0, 0.42)], 0.16, (x, 0.35, 2.35), fur)
+        k.prism([(-0.1, 0), (0.1, 0), (0.0, 0.24)], 0.06, (x, 0.45, 2.38), "#ffb3a7" if fur != "#111111" else fur)
+    if fur != "#111111":
+        for z in (0.55, 0.85):                                                        # stripes on the back
+            k.box((1.17, 0.18, 0.12), (0, -0.55, z), stripe, bevel=0.02)
+        k.box((0.6, 0.06, 0.1), (0, 0.86, 2.3), stripe, bevel=0.01)                   # forehead stripe
+        k.box((0.5, 0.08, 0.32), (0, 0.84, 1.68), "#fff3e0", bevel=0.04)              # muzzle
+        k.box((0.14, 0.06, 0.1), (0, 0.89, 1.8), "#ff7b8a", bevel=0.01)               # nose
+    if eyes == "glow":
+        for x in (-0.24, 0.24):
+            k.box((0.2, 0.05, 0.2), (x, 0.86, 2.02), "#d8ff6a", emit=6.0, bevel=0.01)
+            k.box((0.06, 0.06, 0.16), (x, 0.88, 2.02), "#111111", bevel=0.0)
+    else:                                                                             # half-closed, smug
+        for x in (-0.24, 0.24):
+            k.box((0.24, 0.05, 0.06), (x, 0.86, 1.98), "#3b2a1a", bevel=0.0)
+    k.cyl(0.13, 1.3, (0.75, -0.2, 0.15), fur, rot=(90, 0, 70), sides=10)             # tail around the side
+    k.sphere(0.15, (0.95, 0.45, 0.15), stripe if fur != "#111111" else fur)
+
+
+def meo(k):
+    """Orange tabby cat sitting, glowing green eyes (Cuộc Gọi Lúc 2 Giờ)."""
+    _meo(k)
+
+
+def meo_toi(k):
+    """The same cat as a black shape with glowing eyes: the scary thing outside the window at night."""
+    _meo(k, fur="#111111", eyes="glow")
+
+
+def meo_nam(k):
+    """The orange cat lying like a loaf, eyes half closed, very pleased with itself. Faces +y. ~1.2 x 2.0 x 1.4."""
+    fur, stripe = "#f29a2e", "#c46a12"
+    k.box((1.2, 1.9, 0.75), (0, -0.1, 0.4), fur, bevel=0.15)
+    for y in (-0.6, -0.2, 0.2):
+        k.box((1.22, 0.16, 0.1), (0, y, 0.72), stripe, bevel=0.02)
+    for x in (-0.28, 0.28):
+        k.box((0.32, 0.4, 0.16), (x, 0.95, 0.1), "#fff3e0", bevel=0.04)
+    k.box((1.0, 0.9, 0.82), (0, 0.75, 0.95), fur, bevel=0.14)
+    for x in (-0.3, 0.3):
+        k.prism([(-0.2, 0), (0.2, 0), (0.0, 0.4)], 0.16, (x, 0.7, 1.33), fur)
+    k.box((0.5, 0.08, 0.3), (0, 1.2, 0.72), "#fff3e0", bevel=0.04)
+    k.box((0.14, 0.06, 0.1), (0, 1.24, 0.84), "#ff7b8a", bevel=0.01)
+    for x in (-0.24, 0.24):
+        k.box((0.24, 0.05, 0.06), (x, 1.21, 1.02), "#3b2a1a", bevel=0.0)
+    k.cyl(0.13, 1.4, (0.7, 0.1, 0.15), fur, rot=(90, 0, 10), sides=10)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
-    "den_ong_sao den_ong_sao_tat den_long den_long_cu den_troi tia_sang mat_trang cay_da").split()}
+    "den_ong_sao den_ong_sao_tat den_long den_long_cu den_troi tia_sang mat_trang cay_da meo meo_toi meo_nam").split()}
 
 
 def build(name, parent=None):
