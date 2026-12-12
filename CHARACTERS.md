@@ -9,6 +9,20 @@ below for you. This page is for when you're curious, or want to use your own Rob
 python make_video.py cast
 ```
 
+## Vietnamese cast and age-matched faces (no Roblox needed)
+
+21 Vietnamese characters of every age are made by `python tools/make_vn_cast.py` (edit the `CAST` list at the top to
+change or add one): na, bi, tun, mit (kids), tuan, khoa, hung, linh, thao (teens), ba_minh, me_hoa, co_thu, chu_nam,
+co_lan, anh_duc, chi_mai, chu_bao (grown-ups), ong_noi, ba_noi, ba_ngoai, ong_ngoai (grandparents). Clothes include
+áo dài, áo bà ba, the white school shirt with the red scarf and the red shirt with the yellow star; co_lan wears a
+nón lá.
+
+Each of them has a **face style** that matches their age, with all 24 expressions drawn in that style:
+`python tools/expression_faces.py` -> `assets/generated/faces_styles/<style>/` (kid_boy, kid_girl, boy, girl, man,
+man_stubble, man_mustache, woman, old_man, old_woman) and Sú's own set in `assets/avatars_classic/su/faces/`.
+A character picks a style with `"faces": "assets/generated/faces_styles/woman"` in its `avatar.json`; then a beat's
+`"face": "cry"` shows that character's own crying face. Characters without a style use the generic faces.
+
 ## Way 1: Mix and match (easiest, no account, works offline)
 
 Take a character and swap their shirt, pants, hair or skin with pieces from other characters:

@@ -6,7 +6,8 @@ one jeans/shorts style, soft shading. Characters differ by colour and silhouette
 
 paint_atlas(spec) -> PIL image (same 1024x512 layout the engine uses).
 spec: dict(skin="#F5CDB0", top=dict(style, color, trim=None, inner=None), bottom=dict(style, color, shoes, sole))
-top styles:    sweater, hoodie, tee, stripes, jacket, shirt_tie, suit, dress, santa
+top styles:    sweater, hoodie, tee, stripes, jacket, shirt_tie, suit, dress, santa,
+               ao_dai, ao_ba_ba, pioneer (white shirt + red scarf), star_tee (red, yellow star), shirt (open collar)
 bottom styles: jeans, slacks, shorts, skirt
 """
 import os
@@ -79,6 +80,7 @@ def _top(part, x, y, z, nz, ny, S):
             out[front & (np.abs(y + 0.45) < 0.15) & (np.abs(x) < 0.17)] = np.array([0.95, 0.76, 0.2])  # buckle
             out[front & (np.abs(y + 0.45) < 0.07) & (np.abs(x) < 0.09)] = np.array([0.08, 0.08, 0.08])
             out[rim | neck] = fur                                                  # fur collar
+        _vn_top(style, t, out, x, y, front, base, trim, skin)
     else:
         long_sleeve = style not in ("tee", "stripes", "dress") or t.get("sleeves") == "long"
         if t.get("sleeves") == "short":
@@ -119,17 +121,83 @@ def _bottom(part, x, y, z, nz, ny, S):
     out[ny > 0.5] = base
     if style == "jeans":
         out[front & (y < -0.74) & (y > -0.86) & (np.abs(x) < 0.22)] = shade(shoe, -0.12)   # laces patch
+    if S["top"].get("style") == "ao_dai":       # the dress's front and back panels over the trousers
+        panel = (np.abs(nz) > 0.5) & (y > -0.55)
+        out[panel] = rgb(S["top"]["color"])
     return out
 
 
-def paint_atlas(S, scale=2):
+def _star(x, y, cx, cy, R):
+    """Inside a five-pointed star (one point up)?"""
+    dx, dy = x - cx, y - cy
+    r = np.hypot(dx, dy)
+    a = np.mod(np.arctan2(dx, dy), 2 * np.pi / 5)            # angle from the nearest point, 0..72 deg
+    phi = np.minimum(a, 2 * np.pi / 5 - a)
+    ri = R * 0.382
+    p0, p1 = np.array([R, 0.0]), np.array([ri * np.cos(np.pi / 5), ri * np.sin(np.pi / 5)])
+    d = p1 - p0
+    # ray (cos phi, sin phi) * t hits the segment p0 + s d
+    den = np.cos(phi) * d[1] - np.sin(phi) * d[0]
+    t = (p0[0] * d[1] - p0[1] * d[0]) / den
+    return r < t
+
+
+def _vn_top(style, t, out, x, y, front, base, trim, skin):
+    """Vietnamese tops, painted on the torso."""
+    white = np.array([0.97, 0.97, 0.96])
+    if style == "ao_dai":
+        out[:] = base
+        out[front & (np.abs(x) < 0.40) & (y > 0.80)] = trim                       # mandarin collar
+        line = np.abs((y - 0.80) + x * 0.62)                                      # closure to the right armpit
+        out[front & (x > 0.02) & (x < 0.75) & (line < 0.035)] = trim
+        for fx, fy in t.get("flowers", []):
+            f = front & (np.hypot(x - fx, y - fy) < 0.09)
+            out[f] = trim
+            out[front & (np.hypot(x - fx, y - fy) < 0.035)] = white
+    elif style == "ao_ba_ba":
+        out[front & (np.abs(x) < 0.025) & (y < 0.62)] = shade(base, -0.25)        # the opening
+        for by in (0.42, 0.08, -0.26, -0.6):
+            out[front & (np.hypot(x - 0.07, y - by) < 0.045)] = trim
+        for px in (-0.5, 0.5):
+            pocket = front & (np.abs(x - px) < 0.24) & (y < -0.42) & (y > -0.82)
+            edge = pocket & ((np.abs(np.abs(x - px) - 0.24) < 0.025) | (np.abs(y + 0.42) < 0.025))
+            out[edge] = shade(base, -0.28)
+    elif style == "pioneer":                     # white school shirt and the red scarf
+        red = np.array([0.84, 0.13, 0.11])
+        collar = front & (y > 0.58) & (np.abs(x) > 0.10) & (np.abs(x) < 0.55) & (y > 0.95 - (np.abs(x) - 0.1) * 0.9)
+        out[collar] = shade(base, -0.08)
+        out[front & (y > 0.24 + np.abs(x) * 1.25) & (y < 0.9)] = red             # scarf triangle
+        out[front & (np.hypot(x / 1.4, y - 0.74) < 0.09)] = shade(red, -0.25)      # knot
+        for by in (0.05, -0.32, -0.69):
+            out[front & (np.hypot(x, y - by) < 0.04)] = np.array([0.75, 0.75, 0.78])
+        pk = front & (np.abs(x + 0.5) < 0.18) & (y < 0.42) & (y > 0.12)
+        out[pk & ((np.abs(np.abs(x + 0.5) - 0.18) < 0.02) | (np.abs(y - 0.12) < 0.02))] = np.array([0.8, 0.8, 0.82])
+    elif style == "star_tee":
+        out[front & _star(x, y, 0.0, 0.12, 0.48)] = np.array([1.0, 0.85, 0.1])
+    elif style == "shirt":                       # open collar, buttons, a chest pocket
+        v = front & (np.abs(x) < (y - 0.45) * 0.55) & (y > 0.45)
+        out[v] = skin
+        flap = front & ~v & (y > 0.5) & (np.abs(x) < (y - 0.45) * 0.55 + 0.16) & (np.abs(x) < 0.6)
+        out[flap] = shade(base, -0.12)
+        for by in (0.25, -0.1, -0.45, -0.8):
+            out[front & (np.hypot(x, y - by) < 0.035)] = shade(base, -0.3)
+        pk = front & (np.abs(x + 0.5) < 0.18) & (y < 0.4) & (y > 0.08)
+        out[pk & ((np.abs(np.abs(x + 0.5) - 0.18) < 0.02) | (np.abs(y - 0.08) < 0.02))] = shade(base, -0.22)
+
+
+RIG_NAMES = dict(torso="Torso", left_arm="Left Arm", right_arm="Right Arm", left_leg="Left Leg", right_leg="Right Leg")
+
+
+def paint_atlas(S, scale=2, meshes=None):
+    """meshes: optional {"Torso": {verts, normals, uvs, faces}, ...} (the parts of a built avatar.json), so no
+    Roblox install is needed."""
     W, H = ATLAS_W * scale, ATLAS_H * scale
     img = np.zeros((H, W, 3))
     filled = np.zeros((H, W), dtype=bool)
-    mesh_dir = os.path.join(roblox_content_dir(), "avatar", "meshes")
+    mesh_dir = None if meshes else os.path.join(roblox_content_dir(), "avatar", "meshes")
     rnd = np.random.RandomState(7)
     for part, fname in PARTS.items():
-        m = parse_mesh(open(os.path.join(mesh_dir, fname + ".mesh"), "rb").read())
+        m = meshes[RIG_NAMES[part]] if meshes else parse_mesh(open(os.path.join(mesh_dir, fname + ".mesh"), "rb").read())
         V, N, T = np.array(m["verts"]), np.array(m["normals"]), np.array(m["uvs"])
         P = T * np.array([W, H])
         fn = _top if part in ("torso", "left_arm", "right_arm") else _bottom

@@ -1,0 +1,10 @@
+{
+  "use": "on the moon: grey cratered ground, the big banyan tree (cay da) of the man in the moon (chu Cuoi), a rock to sit on, the Earth in the starry sky",
+  "look": "night",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-14, -8, 14, 10],
+  "regions": [],
+  "lanes": [],
+  "spots": [[-10, 6, 200], [10, 7, 160]]
+}

@@ -262,6 +262,13 @@ actor and the distance to the camera.
 - A block of extras stands behind the leader. They walk where he walks, pop in on a cue (`appear`), copy an action
   (`loop`), or turn around one by one and leave (`leave`).
 - Keep n at 40 or fewer per beat (render time). A high wide shot sells "hundreds".
+- `"face": "sleep", "face_at": "w3", "face_step": 0.05` changes every follower's face on a cue, one by one
+  (eyes shut, shock...). Without `face_at` they wear it from the start. Keep `gap` 4.0 / `row` 3.4 so the idle
+  sway never clips, and give follower beats `"life": [0, 0]` (walkers would cut through the block).
+- `{"do": "show", "poof": true, "keep": true}` brings back someone who `vanish`ed, with sparkles and a pop
+  (`keep` keeps their earlier visibility, so they can be on screen before the vanish in the same beat).
+- A word the vocabulary check misreads as English (Vietnamese "run run" = trembling) goes in the beat's
+  `"not_shown": {"run": "why"}`.
 - Pigeons: a turkey with `"style": "pigeon", "scale": 0.35`.
 
 ### Translated versions (dubs)
@@ -292,6 +299,9 @@ the translation runs within about 15 % of the original length.
   - `photo` (camera to the eye, flash; the `target` rises by `lift`).
 - **Characters:** 26 in catalogue clothing. New this video: remy, tess, skye, rosa, milo, ivy, dex. Milo, ivy and dex
   also join the crowd pool. Reuse a few familiar faces per video, but give every new story its own leads.
+- **Vietnamese cast and own faces (2026-12-04):** 21 Vietnamese characters (`tools/make_vn_cast.py`, see
+  CHARACTERS.md) and Sú have their own expression sets. A beat's `"face"` uses the actor's own version (avatar.json
+  `"faces"` folder, or `<avatar>/faces/`) and falls back to `assets/generated/faces`. Same 24 names everywhere.
 
 ### Hand props and belly (2026-11-18)
 
@@ -367,7 +377,36 @@ walls with ivy, a real random grid maze, lanterns, moon fills, houses, the tiny 
 - **Cast**: `gary` (long grey beard) and `pizza_guy` (red cap, beard).
 - **Test**: `python bounce/run.py bounce/scenes/gktest.py ...` renders the Gatekeeper.
 
+### Mid-Autumn kit: lanterns, the moon, chú Cuội (2026-12-05)
+
+Built for "Đêm Trung Thu".
+- **Sets** (saved in `render/setlib/`):
+  - `trung_thu`: the town square on Mid-Autumn night. Strings of lanterns hang across it at y -16, -6 and 5
+    (z ~8-9.6), shop-houses ring it, and a huge full moon hangs low behind the stage, so shots from the front at
+    `ground` or `chest` height show it over the rooftops.
+  - `cung_trang`: on the moon. Grey craters, the banyan tree (cây đa) behind the stage on screen-right, a rock seat
+    `"sit", "on": "rock"` at (3, -3), and the Earth low in the sky on screen-left.
+- **Props**:
+  - Held on a stick, with the lantern head out to the side so the face stays clear: `den_ong_sao` (red star
+    lantern), `den_ong_sao_tat` (the same, unlit), `den_long` (round red lantern), `den_long_cu` (an old orange
+    one).
+  - Placed: `den_troi` (sky lantern; give it a path to float up), `tia_sang` (a 60-stud golden beam; grow it with
+    a path scale 0.02 -> 1), `mat_trang` (the moon; scale it up), `cay_da` (banyan tree).
+  - A lantern dropping and going out: show a lit one with a falling path, then hide it and show the unlit one in
+    the same place (see `scripts/trung_thu/make_plan.py` fall_lantern / lying).
+- **Cast**: `cuoi` (chú Cuội, brown áo bà ba).
+- **Flying up to the moon**:
+  - `fly` with a big `h` (40) and a long `dur` (3 s).
+  - Frame the people on the ground with a `ground` shot. Na rises out of the top of the frame toward the moon.
+  - Don't put a flyer in a follow shot, or their head leaves the frame (EDGE).
+- **Shot angles**: a shot's `az` is relative to the first subject's yaw. Give anyone who walks or runs a place yaw
+  equal to their direction of travel (yaw = atan2(-dx, dy); yaw -90 faces +x). Otherwise the camera ends up
+  behind them (BACK). For groups and side-by-side pairs, use `world_az: true`.
+
 ## 4. Render
+
+- **Frame rate:** plan.json `"fps"` (or env `STORY_FPS`) sets frames per second (default 24). Use 60 for smooth
+  motion (the animation is sampled in continuous time, so any rate works). Never interpolate frames in post.
 
 ```
 python bounce/tools/story_render.py bounce/clips/<name> --res 540x960 --samples 8 --jobs 4         # preview

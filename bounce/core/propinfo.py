@@ -71,6 +71,18 @@ PROPS = {
     "map_pile":     dict(size=(3.0, 2.0, 0.4)),
     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
+    # mid-autumn (2026-12-05): lanterns on a stick, held upright, the stick's foot in the fist
+    "den_ong_sao":  dict(size=(1.9, 0.4, 2.9), hand=True, grip=(0.0, -0.35, -1.75)),
+    "den_ong_sao_tat": dict(size=(1.9, 0.4, 2.9), hand=True, grip=(0.0, -0.35, -1.75)),
+    "den_long":     dict(size=(1.3, 1.3, 2.7), hand=True, grip=(0.0, -0.35, -1.75)),
+    "den_long_cu":  dict(size=(1.3, 1.3, 2.7), hand=True, grip=(0.0, -0.35, -1.75)),
+    "den_troi":     dict(size=(1.8, 1.8, 1.8)),
+    "tia_sang":     dict(size=(0.7, 0.7, 14.0)),        # framing: the lower part of the 60-stud beam
+    "meo":          dict(size=(1.4, 1.8, 2.4)),         # cat sitting (Cuộc Gọi Lúc 2 Giờ)
+    "meo_toi":      dict(size=(1.4, 1.8, 2.4)),         # its black silhouette with glowing eyes
+    "meo_nam":      dict(size=(1.4, 2.2, 1.4)),         # cat lying like a loaf
+    "mat_trang":    dict(size=(2.0, 2.0, 2.0)),
+    "cay_da":       dict(size=(20.0, 20.0, 16.0)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
@@ -80,6 +92,8 @@ SURFACES = {
     "bedroom": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5)},
     "cafeteria": {"caf_table_l": (-26.0, 3.8, -17.0, 6.2, 3.1), "caf_table_r": (17.0, 3.8, 26.0, 6.2, 3.1)},
     "map_room": {"desk": (-4.0, -4.4, 4.0, -1.6, 3.1)},
+    "phong_toi": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5),
+                  "sill": (3.0, -10.9, 9.0, -9.6, 3.0)},           # the window sill/ledge (cat)
 }
 
 
@@ -90,6 +104,8 @@ SEATS = {
     "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
     "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
+    "cung_trang": {"rock": (3.0, -3.0, 0.0, 1.5)},
+    "phong_toi": {"bed": (-5.9, -3.0, -90.0, 2.5)},
 }
 SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
 

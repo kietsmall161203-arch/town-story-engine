@@ -86,6 +86,37 @@ class Kit:
         bmesh.ops.scale(bm, vec=scale, verts=bm.verts)
         return self._ob(bm, color, loc, (0, 0, 0), rough, emit, 0.0, True)
 
+    def prism(self, pts, depth, loc, color, rot=(0, 0, 0), rough=0.5, emit=0.0, bevel=0.03):
+        """Flat shape from 2D points (x, z) in the x-z plane, extruded `depth` along y (front face toward +y)."""
+        bm = bmesh.new()
+        h = depth / 2
+        front = [bm.verts.new((x, h, z)) for x, z in pts]
+        back = [bm.verts.new((x, -h, z)) for x, z in pts]
+        bm.faces.new(front)
+        bm.faces.new(list(reversed(back)))
+        n = len(pts)
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new((back[i], back[j], front[j], front[i]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        return self._ob(bm, color, loc, rot, rough, emit, bevel, False)
+
+    def light(self, loc, energy, color=(1.0, 0.75, 0.45), radius=0.4):
+        """Point light parented to the prop (a lantern that lights faces around it)."""
+        L = bpy.data.lights.new(self.name + "_light", "POINT")
+        L.energy = energy
+        L.color = color
+        L.shadow_soft_size = radius
+        try:
+            L.use_shadow = False
+        except Exception:
+            pass
+        ob = bpy.data.objects.new(self.name + "_light", L)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.parent = self.root
+        ob.location = loc
+        return ob
+
 
 # ------------------------------------------------------------------ hand props
 
@@ -606,12 +637,172 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+# ------------------------------------------------------------------ mid-autumn (Trung Thu, 2026-12-05)
+
+def _star_pts(R, r, n=5):
+    return [((R if i % 2 == 0 else r) * math.sin(math.pi * i / n), (R if i % 2 == 0 else r) * math.cos(math.pi * i / n))
+            for i in range(2 * n)]
+
+
+OX, CZ = 0.85, 1.55          # lantern head offset from the fist: out to the side and up (keeps the face clear)
+
+
+def _stick(k, ox, top):
+    L = math.hypot(ox, top)
+    k.cyl(0.06, L, (ox / 2, 0, top / 2), "#a16207", rot=(0, math.degrees(math.atan2(ox, top)), 0), sides=10, bevel=0.0)
+
+
+def _den_ong_sao(k, lit):
+    ox, cz = OX, CZ
+    _stick(k, ox, cz - 0.7)
+    k.prism([(x + ox, z + cz) for x, z in _star_pts(0.8, 0.38)], 0.2, (0, -0.05, 0), "#facc15",
+            emit=0.8 if lit else 0.0, bevel=0.02)                                      # gold frame
+    k.prism([(x + ox, z + cz) for x, z in _star_pts(0.69, 0.32)], 0.3, (0, 0.02, 0),
+            "#ef4444" if lit else "#6b1a1a", emit=1.6 if lit else 0.0, bevel=0.02)     # red paper
+    k.sphere(0.12, (ox, 0.18, cz), "#fff2a8" if lit else "#44403c", emit=4.0 if lit else 0.0)   # candle glow
+    for sx in (-1, 1):                                                                 # tassels on the lower points
+        k.box((0.07, 0.07, 0.45), (ox + sx * 0.5, 0.0, cz - 0.8), "#facc15", bevel=0.0)
+    if lit:
+        k.light((ox, 0.6, cz), 35.0, (1.0, 0.5, 0.32))
+
+
+def den_ong_sao(k):
+    _den_ong_sao(k, True)
+
+
+def den_ong_sao_tat(k):
+    _den_ong_sao(k, False)
+
+
+def _den_long(k, lit, color="#dc2626"):
+    ox, cz = OX, CZ
+    _stick(k, ox, cz + 0.62)
+    k.box((0.04, 0.04, 0.3), (ox, 0, cz + 0.72), "#3f2a14", bevel=0.0)                 # hanging string
+    k.sphere(0.52, (ox, 0, cz), color, scale=(1, 1, 1.12), emit=1.4 if lit else 0.0, rough=0.7)
+    for a in range(0, 180, 45):                                                        # ribs
+        k.box((1.1, 0.04, 0.04), (ox, 0, cz), "#7c2d12", rot=(0, 90, a), bevel=0.0)
+    k.cyl(0.26, 0.14, (ox, 0, cz + 0.6), "#facc15", sides=16, bevel=0.02)
+    k.cyl(0.26, 0.14, (ox, 0, cz - 0.6), "#facc15", sides=16, bevel=0.02)
+    k.box((0.08, 0.08, 0.45), (ox, 0, cz - 0.88), "#facc15", bevel=0.0)                # tassel
+    if lit:
+        k.light((ox, 0.6, cz), 30.0, (1.0, 0.55, 0.35))
+
+
+def den_long(k):
+    _den_long(k, True)
+
+
+def den_long_cu(k):
+    """An old, faded lantern (Sú's): orange paper."""
+    _den_long(k, True, "#f97316")
+
+
+def den_troi(k):
+    """Sky lantern: a glowing paper box, wider at the top, with a flame at the open bottom."""
+    k.cyl(0.62, 1.5, (0, 0, 0.95), "#ffcf8a", rot=(0, 0, 45), r2=0.85, sides=4, emit=1.5, rough=0.8, bevel=0.04)
+    k.box((0.9, 0.9, 0.06), (0, 0, 0.2), "#7c4a1e", rot=(0, 0, 0), bevel=0.0)          # bamboo ring
+    k.sphere(0.14, (0, 0, 0.3), "#ffb347", emit=10.0)
+    k.light((0, 0, 0.9), 90.0, (1.0, 0.7, 0.4), 0.6)
+
+
+def tia_sang(k):
+    """A beam of golden light going straight up (60 studs). Grow it with a path scale 0 -> 1."""
+    k.cyl(0.32, 60.0, (0, 0, 30.0), "#ffe9a0", sides=12, emit=9.0, bevel=0.0)
+    k.cyl(0.14, 60.2, (0, 0, 30.0), "#fffbe6", sides=8, emit=14.0, bevel=0.0)
+
+
+def mat_trang(k):
+    """The full moon: a glowing pale disc with soft grey 'maria'. Base at z 0, 2 studs across (scale it up)."""
+    k.sphere(1.0, (0, 0, 1.0), "#fff1c2", emit=1.05, rough=0.9)
+    for (x, z, r) in ((-0.3, 1.35, 0.28), (0.25, 1.2, 0.2), (0.05, 0.7, 0.32), (0.45, 0.75, 0.14), (-0.45, 0.85, 0.16)):
+        k.sphere(r, (x, 0.86, z), "#d9c48e", scale=(1, 0.25, 1), emit=0.75, rough=0.9)
+
+
+def cay_da(k):
+    """A big old banyan tree (cây đa): wide trunk, root flares, hanging aerial roots, a broad flat crown."""
+    rng = random.Random(8)
+    trunk = "#6b4423"
+    k.cyl(1.7, 9.0, (0, 0, 4.5), trunk, r2=1.15, sides=14, rough=0.9, bevel=0.1)
+    for a in range(0, 360, 60):                                                        # root flares
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        k.box((0.9, 2.6, 1.3), (ca * 1.9, sa * 1.9, 0.5), trunk, rot=(25, 0, a - 90), rough=0.9, bevel=0.2)
+    for (a, L) in ((20, 6), (120, 7), (210, 6.5), (300, 7)):                           # branches
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        k.box((0.9, L, 0.9), (ca * L / 2, sa * L / 2, 9.6), trunk, rot=(-12, 0, a - 90), rough=0.9, bevel=0.15)
+    for i in range(16):                                                                # aerial roots
+        r = rng.uniform(3.0, 8.5)
+        a = rng.uniform(0, 2 * math.pi)
+        h = rng.uniform(3.5, 7.5)
+        k.cyl(0.11, h, (r * math.cos(a), r * math.sin(a), 10.2 - h / 2), "#5b3a1f", sides=6, bevel=0.0)
+    for (x, y, z, sx, sz) in ((0, 0, 12.5, 7.5, 3.2), (-5.5, 1, 11.3, 4.5, 2.4), (5.6, -1, 11.4, 4.6, 2.5),
+                              (1, 5, 11.2, 4.4, 2.3), (-1, -5, 11.5, 4.5, 2.4), (-3.5, -3.5, 13.4, 3.6, 2.2),
+                              (3.4, 3.2, 13.6, 3.4, 2.1)):
+        k.sphere(1.0, (x, y, z), rng.choice(("#2f7a35", "#357f3a", "#2b6e31")), scale=(sx, sx, sz), rough=0.9)
+
+
+def _meo(k, fur="#f29a2e", stripe="#c46a12", eyes="glow"):
+    """A blocky orange tabby cat SITTING, facing +y (front). About 1.3 wide, 1.7 deep, 2.1 tall."""
+    k.box((1.15, 1.25, 1.0), (0, -0.15, 0.55), fur, bevel=0.12)                      # haunches
+    k.box((0.95, 0.8, 1.05), (0, 0.25, 1.2), fur, bevel=0.12)                        # chest
+    for x in (-0.25, 0.25):                                                           # front legs + paws
+        k.box((0.3, 0.32, 0.9), (x, 0.5, 0.45), fur, bevel=0.06)
+        k.box((0.34, 0.42, 0.16), (x, 0.58, 0.08), "#fff3e0" if fur != "#111111" else fur, bevel=0.04)
+    k.box((1.0, 0.9, 0.85), (0, 0.4, 1.95), fur, bevel=0.14)                          # head
+    for x in (-0.3, 0.3):                                                             # ears
+        k.prism([(-0.2, 0), (0.2, 0), (0.0, 0.42)], 0.16, (x, 0.35, 2.35), fur)
+        k.prism([(-0.1, 0), (0.1, 0), (0.0, 0.24)], 0.06, (x, 0.45, 2.38), "#ffb3a7" if fur != "#111111" else fur)
+    if fur != "#111111":
+        for z in (0.55, 0.85):                                                        # stripes on the back
+            k.box((1.17, 0.18, 0.12), (0, -0.55, z), stripe, bevel=0.02)
+        k.box((0.6, 0.06, 0.1), (0, 0.86, 2.3), stripe, bevel=0.01)                   # forehead stripe
+        k.box((0.5, 0.08, 0.32), (0, 0.84, 1.68), "#fff3e0", bevel=0.04)              # muzzle
+        k.box((0.14, 0.06, 0.1), (0, 0.89, 1.8), "#ff7b8a", bevel=0.01)               # nose
+    if eyes == "glow":
+        for x in (-0.24, 0.24):
+            k.box((0.2, 0.05, 0.2), (x, 0.86, 2.02), "#d8ff6a", emit=6.0, bevel=0.01)
+            k.box((0.06, 0.06, 0.16), (x, 0.88, 2.02), "#111111", bevel=0.0)
+    else:                                                                             # half-closed, smug
+        for x in (-0.24, 0.24):
+            k.box((0.24, 0.05, 0.06), (x, 0.86, 1.98), "#3b2a1a", bevel=0.0)
+    k.cyl(0.13, 1.3, (0.75, -0.2, 0.15), fur, rot=(90, 0, 70), sides=10)             # tail around the side
+    k.sphere(0.15, (0.95, 0.45, 0.15), stripe if fur != "#111111" else fur)
+
+
+def meo(k):
+    """Orange tabby cat sitting, glowing green eyes (Cuộc Gọi Lúc 2 Giờ)."""
+    _meo(k)
+
+
+def meo_toi(k):
+    """The same cat as a black shape with glowing eyes: the scary thing outside the window at night."""
+    _meo(k, fur="#111111", eyes="glow")
+
+
+def meo_nam(k):
+    """The orange cat lying like a loaf, eyes half closed, very pleased with itself. Faces +y. ~1.2 x 2.0 x 1.4."""
+    fur, stripe = "#f29a2e", "#c46a12"
+    k.box((1.2, 1.9, 0.75), (0, -0.1, 0.4), fur, bevel=0.15)
+    for y in (-0.6, -0.2, 0.2):
+        k.box((1.22, 0.16, 0.1), (0, y, 0.72), stripe, bevel=0.02)
+    for x in (-0.28, 0.28):
+        k.box((0.32, 0.4, 0.16), (x, 0.95, 0.1), "#fff3e0", bevel=0.04)
+    k.box((1.0, 0.9, 0.82), (0, 0.75, 0.95), fur, bevel=0.14)
+    for x in (-0.3, 0.3):
+        k.prism([(-0.2, 0), (0.2, 0), (0.0, 0.4)], 0.16, (x, 0.7, 1.33), fur)
+    k.box((0.5, 0.08, 0.3), (0, 1.2, 0.72), "#fff3e0", bevel=0.04)
+    k.box((0.14, 0.06, 0.1), (0, 1.24, 0.84), "#ff7b8a", bevel=0.01)
+    for x in (-0.24, 0.24):
+        k.box((0.24, 0.05, 0.06), (x, 1.21, 1.02), "#3b2a1a", bevel=0.0)
+    k.cyl(0.13, 1.4, (0.7, 0.1, 0.15), fur, rot=(90, 0, 10), sides=10)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon "
+    "den_ong_sao den_ong_sao_tat den_long den_long_cu den_troi tia_sang mat_trang cay_da meo meo_toi meo_nam").split()}
 
 
 def build(name, parent=None):

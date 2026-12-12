@@ -120,14 +120,20 @@ def light_for(fwd):
 face_imgs = {}
 
 
-def set_face(rig, fname):
+def set_face(rig, fname, adir=None):
     if not fname:
         return
-    p = os.path.join(FACES, fname + ".png")
+    own = None
+    if adir:
+        own = json.load(open(os.path.join(adir, "avatar.json"))).get("faces")
+        own = os.path.join(ROOT, own) if own else os.path.join(adir, "faces")
+    p = os.path.join(own, fname + ".png") if own else ""
+    if not os.path.exists(p):
+        p = os.path.join(FACES, fname + ".png")
     if not os.path.exists(p):
         print("no face", p)
         return
-    img = face_imgs.setdefault(fname, bpy.data.images.load(p, check_existing=True))
+    img = face_imgs.setdefault(p, bpy.data.images.load(p, check_existing=True))
     for slot in rig["parts"]["Head"].material_slots:
         for n in slot.material.node_tree.nodes:
             if n.type == "TEX_IMAGE":
@@ -147,7 +153,7 @@ def build(name, st, loc=(0, 0)):
             continue
         j.rotation_mode = ORDER.get(part, "XYZ")
         j.rotation_euler = e
-    set_face(rig, st.get("face"))
+    set_face(rig, st.get("face"), adir)
     for ob in rig["collection"].objects:
         if ob.type == "MESH":
             for poly in ob.data.polygons:

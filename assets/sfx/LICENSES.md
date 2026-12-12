@@ -4,3 +4,4 @@
 - `bodyfall_*`, `whoosh_*`, `bird_*`, `fire_alarm`, `bus_pass`, `amb_*`: BigSoundBank.com (Joseph Sardin), royalty-free, free for commercial use. Do not resell the raw sounds.
 
 Rebuild with `python bounce/tools/build_sfx_lib.py <kenney_extract_dir> <bigsoundbank_mp3_dir>`.
+- phone_ring_0.wav: synthesized with ffmpeg (440 + 480 Hz ring pattern), no license needed (2026-12-12).

@@ -73,6 +73,8 @@ class Plan:
     def __init__(self, clip):
         self.clip = clip
         self.p = json.load(open(os.path.join(clip, "plan.json"), encoding="utf8"))
+        global FPS                               # frames per second: plan "fps" (or STORY_FPS), default 24
+        FPS = int(os.environ.get("STORY_FPS") or self.p.get("fps") or FPS)
         tp = os.path.join(clip, "timings.json")
         self.tm = json.load(open(tp)) if os.path.exists(tp) else None
         self._time_beats()
@@ -289,7 +291,7 @@ def add_turkeys(S, b, at, actors):
 
 def add_followers(S, b, at, actors, cast, seed):
     """beat["followers"]: [{"leader": "jax", "n": 30, "cols": 5, "gap": 2.0, "row": 2.2, "back": 3.0,
-    "leave": "w12", "gait": "walk", "avatars": [...]}] -> extras in a block BEHIND the leader that walk where he
+    "leave": "w12", "gait": "walk", "avatars": [...], "face": "sleep", "face_at": "w3", "face_step": 0.05}] -> extras in a block BEHIND the leader that walk where he
     walks (same start/end, each a beat later), stand idle when he stands, and with "leave" turn around one by one
     and walk away. Formation is built against the leader's heading over the beat."""
     import random
@@ -322,6 +324,8 @@ def add_followers(S, b, at, actors, cast, seed):
                 a.visible = [(0.0, False), (ta, True)]
                 if i % 6 == 0:
                     S.effect(ta, "sparkle", pos=(sx, sy, 5.0), n=1)
+            if fd.get("face"):                          # everyone changes face on a cue, one by one ("sleep" = eyes shut)
+                a.face(at(fd.get("face_at", 0.0)) + i * fd.get("face_step", 0.0), fd["face"])
             if fd.get("loop"):                          # copy the leader's action (brushing teeth, waving...)
                 A.loop(a, at(fd.get("loop_at", 0.0)) + rng.uniform(0, 0.2), leave if leave else dur, kind=fd["loop"])
             if moving:
@@ -753,8 +757,12 @@ def build_beat(plan, i):
             a.show(t, False)
             S.effect(t, "sparkle", pos=(a.value("root.x", t), a.value("root.y", t), 2.5), n=6, area=1.6)
             S.effect(t, "sfx", name="ui_pop", gain=0.5)
-        elif verb == "show":
-            a.visible = [(0.0, False), (t, True)]
+        elif verb == "show":                         # {"poof": true}: pops back in with sparkles (magic return)
+            a.visible = [v for v in a.visible if v[0] < t - 1e-9] if d.get("keep") else [(0.0, False)]
+            a.visible.append((t, True))
+            if d.get("poof"):
+                S.effect(t, "sparkle", pos=(a.value("root.x", t), a.value("root.y", t), 2.5), n=6, area=1.6)
+                S.effect(t, "sfx", name="sparkle", gain=0.6)
         else:
             raise ValueError("unknown verb %r in beat %d" % (verb, i))
     for d in b.get("do", []):

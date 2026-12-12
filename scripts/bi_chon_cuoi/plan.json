@@ -1,0 +1,2493 @@
+{
+ "cast": {
+  "su": "red",
+  "bong": "nora",
+  "bao": "jax",
+  "bay": "gary",
+  "theo": "theo",
+  "kai": "kai",
+  "ben": "ben",
+  "lily": "lily",
+  "milo": "milo"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "Ở thị trấn này, ai bị chọn cuối sẽ bị đất nuốt.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "theo": [
+     0,
+     1.5,
+     0
+    ],
+    "bao": [
+     -6,
+     0,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "sink",
+     "to": 2.6,
+     "slam": true,
+     "at": 0.12,
+     "dur": 0.2
+    },
+    {
+     "who": "bao",
+     "do": "point",
+     "xy": [
+      0,
+      1.5
+     ],
+     "at": 0.1,
+     "face": "smug"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "scream",
+     "at": "w4"
+    },
+    {
+     "who": "theo",
+     "do": "sink",
+     "to": 4.0,
+     "at": "w7",
+     "dur": 0.4
+    },
+    {
+     "who": "theo",
+     "do": "sink",
+     "to": 7.5,
+     "at": "w10",
+     "dur": 0.45
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "theo",
+     "size": "medium",
+     "height": "ground",
+     "az": 10,
+     "kick": 0.15
+    },
+    {
+     "at": "w4",
+     "on": "bao",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w8",
+     "on": "theo",
+     "size": "close",
+     "height": "high",
+     "az": 0,
+     "punch": "w10"
+    }
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "Giờ ra chơi, hai đội trưởng chọn người.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "bao": [
+     -6,
+     0,
+     20
+    ],
+    "kai": [
+     6,
+     0,
+     -20
+    ],
+    "ben": [
+     -3.2,
+     2.5,
+     0
+    ],
+    "theo": [
+     0,
+     4,
+     0
+    ],
+    "lily": [
+     3.2,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bao",
+     "do": "point",
+     "xy": [
+      -3.2,
+      2.5
+     ],
+     "at": "w3",
+     "face": "smug"
+    },
+    {
+     "who": "ben",
+     "do": "hop",
+     "at": "w4"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "joy",
+     "at": "w4"
+    },
+    {
+     "who": "kai",
+     "do": "point",
+     "xy": [
+      3.2,
+      2.5
+     ],
+     "at": "w6",
+     "face": "happy"
+    },
+    {
+     "who": "lily",
+     "do": "hop",
+     "at": "w7"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "joy",
+     "at": "w7"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "worried",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "theo",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "bao",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w6",
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "Đứa cuối cùng chìm xuống đất,",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "theo": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "cry",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "sink",
+     "to": 7.5,
+     "at": "w3",
+     "dur": 0.7
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "theo",
+     "size": "medium",
+     "height": "high",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "rơi thẳng vào mê cung.",
+   "set": "maze_hall",
+   "place": {
+    "theo": [
+     0,
+     3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "show",
+     "at": "w2-0.4"
+    },
+    {
+     "who": "theo",
+     "do": "drop",
+     "height": 7,
+     "time": 0.4,
+     "at": "w2",
+     "face": "dizzy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "theo",
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Trong mê cung có Người Gác Cổng, cao bằng ba cái nhà.",
+   "set": "maze_hall",
+   "place": {
+    "theo": [
+     0,
+     4,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "gk",
+     "style": "gatekeeper",
+     "scale": 3.2,
+     "at": [
+      0,
+      -10,
+      0
+     ],
+     "walk": [
+      [
+       "w3",
+       0,
+       -7
+      ]
+     ],
+     "speed": 3.0
+    }
+   ],
+   "frames": [
+    {
+     "name": "gk",
+     "pos": [
+      0,
+      -10,
+      0
+     ],
+     "size": [
+      12.8,
+      8,
+      23.7
+     ]
+    },
+    {
+     "name": "gkface",
+     "pos": [
+      0,
+      -4.2,
+      16.0
+     ],
+     "size": [
+      7.7,
+      6.4,
+      6.4
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "backwards",
+     "dist": 3,
+     "dur": 1.4,
+     "at": "w4"
+    },
+    {
+     "who": "theo",
+     "do": "shock",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "theo",
+     "size": "wide",
+     "height": "ground",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "prop:gk",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push"
+    },
+    {
+     "at": "w8",
+     "on": "theo",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ]
+  },
+  {
+   "text": "Ông Bảy lạc trong đó từ năm 1987.",
+   "set": "maze_deadend",
+   "place": {
+    "bay": [
+     0,
+     4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bay",
+     "do": "face",
+     "face": "dizzy",
+     "at": 0
+    },
+    {
+     "who": "bay",
+     "do": "wave",
+     "at": "w2",
+     "face": "happy"
+    }
+   ],
+   "signs": [
+    {
+     "text": "1987",
+     "over": "bay",
+     "show": "w5",
+     "z": 7.2
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bay",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "bay",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Còn tôi?",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "su": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "su",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "su",
+     "do": "pose",
+     "pose": "shrug",
+     "at": 0.1
+    }
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "Tôi là Sú, đứa luôn bị chọn cuối.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "su": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "su",
+     "do": "wave",
+     "at": "w1",
+     "face": "happy"
+    },
+    {
+     "who": "su",
+     "do": "face",
+     "face": "cry",
+     "at": "w6"
+    },
+    {
+     "who": "su",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w5",
+     "on": "su",
+     "size": "close",
+     "height": "chest",
+     "az": -10
+    }
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "Chín mươi chín lần liền.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "su": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "su",
+     "do": "face",
+     "face": "cry",
+     "at": 0
+    },
+    {
+     "who": "su",
+     "do": "sink",
+     "to": 2.0,
+     "at": "w1",
+     "dur": 0.9
+    }
+   ],
+   "signs": [
+    {
+     "text": "99",
+     "over": "su",
+     "show": "w0",
+     "z": 7.8
+    }
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Nhưng lần nào Bông, bạn thân tôi, cũng chạy tới ôm chặt tôi.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "su": [
+     0,
+     1.5,
+     0,
+     2.0
+    ],
+    "bong": [
+     -10,
+     1.5,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "su",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "su",
+     "do": "sink",
+     "to": 3.0,
+     "at": "w2",
+     "dur": 1.0
+    },
+    {
+     "who": "bong",
+     "do": "wave",
+     "at": "w3",
+     "face": "happy"
+    },
+    {
+     "who": "bong",
+     "do": "run",
+     "to": [
+      -2.4,
+      1.5
+     ],
+     "at": "w7"
+    },
+    {
+     "who": "bong",
+     "do": "hug",
+     "to": "su",
+     "at": "w10",
+     "until": "w12+2"
+    },
+    {
+     "who": "su",
+     "do": "sink",
+     "to": 0.0,
+     "at": "w11",
+     "dur": 0.5
+    }
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "su",
+     "size": "medium",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "bong",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w10",
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Vì ai được ôm chặt thì đất không nuốt được.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "su": [
+     1.2,
+     1.5,
+     -25
+    ],
+    "bong": [
+     -1.2,
+     1.5,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "bong",
+     "do": "hug",
+     "to": "su",
+     "at": 0,
+     "until": "w9+2",
+     "face": "joy"
+    },
+    {
+     "who": "su",
+     "do": "face",
+     "face": "joy",
+     "at": "w6"
+    },
+    {
+     "who": "su",
+     "do": "hop",
+     "at": "w7"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w6",
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bong",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    }
+   ]
+  },
+  {
+   "text": "À, còn một luật nữa.",
+   "set": "maze_gate",
+   "place": {
+    "su": [
+     0,
+     0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "maze_door",
+     "name": "gate",
+     "pos": [
+      -3.7,
+      -15.5,
+      0
+     ]
+    },
+    {
+     "prop": "maze_door",
+     "name": "gate2",
+     "pos": [
+      3.7,
+      -15.5,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "su",
+     "do": "pose",
+     "pose": "think",
+     "at": "w1",
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": 15
+    }
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "Ai bị chọn cuối đủ một trăm lần, Người Gác Cổng phải nghe lời người đó.",
+   "set": "maze_hall",
+   "place": {
+    "milo": [
+     0,
+     4,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "gk",
+     "style": "gatekeeper",
+     "scale": 3.2,
+     "at": [
+      0,
+      -10,
+      0
+     ],
+     "pecks": [
+      "w12"
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "gk",
+     "pos": [
+      0,
+      -10,
+      0
+     ],
+     "size": [
+      12.8,
+      8,
+      23.7
+     ]
+    },
+    {
+     "name": "gkface",
+     "pos": [
+      0,
+      -4.2,
+      16.0
+     ],
+     "size": [
+      7.7,
+      6.4,
+      6.4
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "100",
+     "over": "milo",
+     "show": "w4",
+     "z": 7.8
+    }
+   ],
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "smug",
+     "at": "w4"
+    },
+    {
+     "who": "milo",
+     "do": "point",
+     "xy": [
+      0,
+      -10
+     ],
+     "at": "w11"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w8",
+     "on": "milo",
+     "size": "wide",
+     "height": "ground",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w12",
+     "on": "prop:gk",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "text": "Hôm đó, Bảo làm đội trưởng.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "bao": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bao",
+     "do": "pose",
+     "pose": "hips",
+     "face": "smug",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bao",
+     "size": "medium",
+     "height": "ground",
+     "az": 10
+    }
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "Bảo ghét Bông.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "bao": [
+     -3,
+     1.5,
+     20
+    ],
+    "bong": [
+     3,
+     1.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "bao",
+     "do": "face",
+     "face": "angry",
+     "at": 0
+    },
+    {
+     "who": "bao",
+     "do": "point",
+     "xy": [
+      3,
+      1.5
+     ],
+     "at": "w1"
+    },
+    {
+     "who": "bong",
+     "do": "face",
+     "face": "worried",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bao",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "bong",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "Nên Bảo chọn tôi đầu tiên.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "bao": [
+     -4,
+     1,
+     20
+    ],
+    "su": [
+     3,
+     1.5,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "bao",
+     "do": "point",
+     "xy": [
+      3,
+      1.5
+     ],
+     "at": "w2",
+     "face": "smug"
+    },
+    {
+     "who": "su",
+     "do": "shock",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bao",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "Rồi chọn hết mọi người, trừ Bông.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "bao": [
+     -6,
+     0,
+     30
+    ],
+    "bong": [
+     6,
+     2,
+     -20
+    ]
+   },
+   "followers": [
+    {
+     "leader": "bao",
+     "n": 12,
+     "cols": 4,
+     "gap": 3.8,
+     "back": 3.4,
+     "row": 3.8,
+     "appear": "w1",
+     "appear_step": 0.06
+    }
+   ],
+   "do": [
+    {
+     "who": "bao",
+     "do": "point",
+     "xy": [
+      -6,
+      8
+     ],
+     "at": "w1",
+     "face": "smug"
+    },
+    {
+     "who": "bong",
+     "do": "face",
+     "face": "cry",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bao",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "bong",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Đất nứt ra dưới chân Bông.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "bong": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bong",
+     "do": "sink",
+     "to": 1.2,
+     "slam": true,
+     "at": "w0",
+     "dur": 0.25
+    },
+    {
+     "who": "bong",
+     "do": "face",
+     "face": "scream",
+     "at": "w1"
+    },
+    {
+     "who": "bong",
+     "do": "sink",
+     "to": 3.0,
+     "at": "w3",
+     "dur": 0.8
+    }
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bong",
+     "size": "medium",
+     "height": "high",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Tôi lao tới, nhưng chậm một giây.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "bong": [
+     2.5,
+     1.5,
+     0,
+     3.0
+    ],
+    "su": [
+     -10,
+     3,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "su",
+     "do": "run",
+     "to": [
+      -1.5,
+      2
+     ],
+     "at": 0,
+     "stop": true
+    },
+    {
+     "who": "su",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "bong",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "bong",
+     "do": "sink",
+     "to": 7.5,
+     "at": "w3",
+     "dur": 0.4
+    },
+    {
+     "who": "su",
+     "do": "face",
+     "face": "cry",
+     "at": "w4"
+    },
+    {
+     "who": "su",
+     "do": "turn",
+     "yaw": 0,
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": "bong",
+     "size": "medium",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "su",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "Bông rơi xuống mê cung.",
+   "set": "maze_hall",
+   "place": {
+    "bong": [
+     0,
+     3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bong",
+     "do": "show",
+     "at": "w2-0.35"
+    },
+    {
+     "who": "bong",
+     "do": "drop",
+     "height": 6,
+     "time": 0.35,
+     "at": "w2",
+     "face": "dizzy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bong",
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Tôi trèo lên tường mê cung.",
+   "set": "maze_gate",
+   "place": {
+    "su": [
+     5,
+     -12.5,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "maze_door",
+     "name": "gate",
+     "pos": [
+      -3.7,
+      -15.5,
+      0
+     ]
+    },
+    {
+     "prop": "maze_door",
+     "name": "gate2",
+     "pos": [
+      3.7,
+      -15.5,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "su",
+     "do": "face",
+     "face": "angry",
+     "at": 0
+    },
+    {
+     "who": "su",
+     "do": "jump",
+     "at": "w0"
+    },
+    {
+     "who": "su",
+     "do": "fly",
+     "h": 5,
+     "dur": 0.9,
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "su",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "Người Gác Cổng búng một cái,",
+   "set": "maze_gate",
+   "place": {
+    "su": [
+     5,
+     -6,
+     -20
+    ]
+   },
+   "flying": {
+    "su": 5
+   },
+   "props": [
+    {
+     "prop": "maze_door",
+     "name": "gate",
+     "pos": [
+      -3.7,
+      -15.5,
+      0
+     ]
+    },
+    {
+     "prop": "maze_door",
+     "name": "gate2",
+     "pos": [
+      3.7,
+      -15.5,
+      0
+     ]
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "gk",
+     "style": "gatekeeper:reach:red",
+     "scale": 3.2,
+     "at": [
+      0,
+      -9,
+      0
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "gk",
+     "pos": [
+      0,
+      -9,
+      0
+     ],
+     "size": [
+      12.8,
+      8,
+      23.7
+     ]
+    },
+    {
+     "name": "gkface",
+     "pos": [
+      0,
+      -3.2,
+      16.0
+     ],
+     "size": [
+      7.7,
+      6.4,
+      6.4
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "su",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "su",
+     "do": "fly",
+     "h": 45,
+     "dur": 0.45,
+     "at": "w3"
+    },
+    {
+     "who": "su",
+     "do": "face",
+     "face": "scream",
+     "at": "w3"
+    },
+    {
+     "who": "su",
+     "do": "hide",
+     "at": "w3+0.3"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w3",
+     0.8
+    ],
+    [
+     "thud",
+     "w3",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:gk",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "push"
+    },
+    {
+     "at": "w3",
+     "on": "prop:gkface",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "punch": "w3"
+    }
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "tôi bay thẳng về nhà.",
+   "set": "driveway",
+   "place": {
+    "su": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "su",
+     "do": "show",
+     "at": "w4-0.35"
+    },
+    {
+     "who": "su",
+     "do": "drop",
+     "height": 6,
+     "time": 0.35,
+     "at": "w4",
+     "face": "dizzy"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Tôi nằm khóc trên giường.",
+   "set": "bedroom",
+   "place": {
+    "su": [
+     -6,
+     -1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "su",
+     "do": "lie",
+     "on": "bed",
+     "face": "cry",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Rồi tôi chợt nhớ ra.",
+   "set": "bedroom",
+   "place": {
+    "su": [
+     -6,
+     -1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "su",
+     "do": "sit",
+     "on": "bed",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "su",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "pose_at": "w1"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Chín mươi chín lần.",
+   "set": "bedroom",
+   "place": {
+    "su": [
+     -3,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "su",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "su",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "99",
+     "over": "su",
+     "show": "w0",
+     "z": 7.8
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Chỉ thiếu đúng một lần.",
+   "set": "bedroom",
+   "place": {
+    "su": [
+     -3,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "su",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "su",
+     "do": "hop",
+     "at": "w3"
+    }
+   ],
+   "signs": [
+    {
+     "text": "99 + 1",
+     "over": "su",
+     "show": "w0",
+     "z": 7.8
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Sáng hôm sau, tôi xin Bảo đừng chọn tôi.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "su": [
+     2.5,
+     1.5,
+     -20
+    ],
+    "bao": [
+     -2.5,
+     1.5,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "su",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "worried",
+     "at": "w3"
+    },
+    {
+     "who": "bao",
+     "do": "face",
+     "face": "smug",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "bao",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    2
+   ]
+  },
+  {
+   "text": "Bảo cười, chọn cả trường.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "bao": [
+     -5,
+     0,
+     10
+    ],
+    "su": [
+     6,
+     2,
+     -10
+    ]
+   },
+   "followers": [
+    {
+     "leader": "bao",
+     "n": 16,
+     "cols": 4,
+     "gap": 3.8,
+     "back": 3.4,
+     "row": 3.8,
+     "appear": "w2",
+     "appear_step": 0.03
+    }
+   ],
+   "do": [
+    {
+     "who": "bao",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "bao",
+     "do": "point",
+     "xy": [
+      -5,
+      8
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "su",
+     "do": "face",
+     "face": "smug",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bao",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "su",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Còn lại mình tôi.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "su": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "su",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "su",
+     "do": "look",
+     "turn": -25,
+     "at": "w1"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Lần thứ một trăm.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "su": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "su",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    }
+   ],
+   "signs": [
+    {
+     "text": "100",
+     "over": "su",
+     "show": "w2",
+     "color": "#22c55e",
+     "z": 7.8
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w2",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Đất nuốt tôi.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "su": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "su",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "su",
+     "do": "sink",
+     "to": 7.5,
+     "slam": true,
+     "at": "w0",
+     "dur": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "su",
+     "size": "medium",
+     "height": "high",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Tôi rơi xuống trước mặt Người Gác Cổng.",
+   "set": "maze_hall",
+   "place": {
+    "su": [
+     0,
+     4,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "gk",
+     "style": "gatekeeper:red",
+     "scale": 3.2,
+     "at": [
+      0,
+      -10,
+      0
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "gk",
+     "pos": [
+      0,
+      -10,
+      0
+     ],
+     "size": [
+      12.8,
+      8,
+      23.7
+     ]
+    },
+    {
+     "name": "gkface",
+     "pos": [
+      0,
+      -4.2,
+      16.0
+     ],
+     "size": [
+      7.7,
+      6.4,
+      6.4
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "su",
+     "do": "show",
+     "at": "w2-0.25"
+    },
+    {
+     "who": "su",
+     "do": "drop",
+     "height": 5,
+     "time": 0.25,
+     "at": "w2",
+     "face": "dizzy"
+    },
+    {
+     "who": "su",
+     "do": "get_up",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "su",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "prop:gk",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Nó gầm lên, rồi cúi đầu.",
+   "set": "maze_hall",
+   "place": {
+    "su": [
+     0,
+     4,
+     0
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "gk",
+     "style": "gatekeeper:reach:red",
+     "scale": 3.2,
+     "at": [
+      0,
+      -10,
+      0
+     ],
+     "hide": "w3"
+    },
+    {
+     "id": "gk2",
+     "style": "gatekeeper",
+     "scale": 3.2,
+     "at": [
+      0,
+      -10,
+      0
+     ],
+     "show": "w3",
+     "pecks": [
+      "w3+0.1"
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "gk",
+     "pos": [
+      0,
+      -10,
+      0
+     ],
+     "size": [
+      12.8,
+      8,
+      23.7
+     ]
+    },
+    {
+     "name": "gkface",
+     "pos": [
+      0,
+      -4.2,
+      16.0
+     ],
+     "size": [
+      7.7,
+      6.4,
+      6.4
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "su",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "su",
+     "do": "face",
+     "face": "smug",
+     "at": "w4"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w0",
+     0.9
+    ],
+    [
+     "rise",
+     "w3",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:gkface",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "punch": "w1"
+    },
+    {
+     "at": "w3",
+     "on": "su",
+     "size": "wide",
+     "height": "ground",
+     "az": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Tôi hét: \"Mở cổng ra!\"",
+   "set": "maze_gate",
+   "place": {
+    "su": [
+     -4,
+     -7,
+     25
+    ]
+   },
+   "props": [
+    {
+     "prop": "maze_door",
+     "name": "gate",
+     "pos": [
+      -3.7,
+      -15.5,
+      0
+     ]
+    },
+    {
+     "prop": "maze_door",
+     "name": "gate2",
+     "pos": [
+      3.7,
+      -15.5,
+      0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "su",
+     "do": "point",
+     "xy": [
+      0,
+      -15.5
+     ],
+     "at": "w1",
+     "face": "scream"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Cổng mở.",
+   "set": "maze_gate",
+   "place": {
+    "su": [
+     -4,
+     -6,
+     25
+    ]
+   },
+   "props": [
+    {
+     "prop": "maze_door",
+     "name": "gate",
+     "pos": [
+      -3.7,
+      -15.5,
+      0
+     ],
+     "path": [
+      [
+       0,
+       -3.7,
+       -15.5,
+       0
+      ],
+      [
+       "w1",
+       -3.7,
+       -15.5,
+       0
+      ],
+      [
+       "w1+0.4",
+       -10.6,
+       -15.5,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "maze_door",
+     "name": "gate2",
+     "pos": [
+      3.7,
+      -15.5,
+      0
+     ],
+     "path": [
+      [
+       0,
+       3.7,
+       -15.5,
+       0
+      ],
+      [
+       "w1",
+       3.7,
+       -15.5,
+       0
+      ],
+      [
+       "w1+0.4",
+       10.6,
+       -15.5,
+       0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "door_open",
+     "w1",
+     0.8
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:gateway",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "frames": [
+    {
+     "name": "gateway",
+     "pos": [
+      0,
+      -15.5,
+      0
+     ],
+     "size": [
+      16,
+      2,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bông chạy ra ôm tôi.",
+   "set": "maze_exit",
+   "place": {
+    "su": [
+     1,
+     3,
+     -30
+    ],
+    "bong": [
+     -7,
+     -3,
+     -60
+    ]
+   },
+   "do": [
+    {
+     "who": "bong",
+     "do": "run",
+     "to": [
+      -1.2,
+      2.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "bong",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "bong",
+     "do": "hug",
+     "to": "su",
+     "at": "w3",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bong",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": "bong",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Ông Bảy cũng chạy ra, sau ba mươi chín năm.",
+   "set": "maze_exit",
+   "place": {
+    "bay": [
+     8,
+     -3,
+     40
+    ],
+    "su": [
+     -2,
+     4,
+     0
+    ],
+    "bong": [
+     -5.4,
+     4,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "bay",
+     "do": "run",
+     "to": [
+      3,
+      3
+     ],
+     "at": 0
+    },
+    {
+     "who": "bay",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "bay",
+     "do": "hop",
+     "at": "w6"
+    },
+    {
+     "who": "bay",
+     "do": "turn",
+     "yaw": 0,
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bay",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "bay",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "signs": [
+    {
+     "text": "39",
+     "over": "bay",
+     "show": "w6",
+     "z": 7.8
+    }
+   ]
+  },
+  {
+   "text": "Còn đứa bị chọn cuối hôm nay? Bảo.",
+   "set": "playground",
+   "look": "day",
+   "place": {
+    "bao": [
+     0,
+     3,
+     0
+    ],
+    "su": [
+     -5.5,
+     -1,
+     -30
+    ],
+    "bong": [
+     5.5,
+     -1,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "bao",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "su",
+     "do": "point",
+     "xy": [
+      0,
+      3
+     ],
+     "at": "w3",
+     "face": "smug"
+    },
+    {
+     "who": "bong",
+     "do": "point",
+     "xy": [
+      0,
+      3
+     ],
+     "at": "w4",
+     "face": "smug"
+    },
+    {
+     "who": "bao",
+     "do": "face",
+     "face": "scream",
+     "at": "w6"
+    },
+    {
+     "who": "bao",
+     "do": "sink",
+     "to": 2.0,
+     "slam": true,
+     "at": "w7-0.1",
+     "dur": 0.25
+    }
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bao",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "su",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w6",
+     "on": "bao",
+     "size": "medium",
+     "height": "high",
+     "az": 0
+    }
+   ]
+  }
+ ]
+}

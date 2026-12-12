@@ -52,6 +52,14 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tight, "-filter:a", "atempo
 a = read(out48, SR)
 dur = len(a) / SR
 toks = open(script, encoding="utf8").read().split()
+# The English aligner only knows English sounds (and is very slow on anything else). For Vietnamese and other
+# syllable-timed languages with letters it can't read, the syllable aligner gives much better word times.
+if any(ord(c) > 0x24F or c in "ăâđêôơư" for c in " ".join(toks).lower()):
+    print("raw %.1fs  tidy %.1fs  speed %.3f  final %.1fs  words %d" % (
+        len(read(raw, SR)) / SR, d0, speed, dur, len(toks)))
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vo_align_syllables.py"),
+                    clip, script], check=True)
+    sys.exit(0)
 align = N.aligner()
 T = align(a, toks)
 T = N.fill(T, toks, dur)
@@ -60,3 +68,4 @@ json.dump(dict(words=toks, times=[[round(s, 3), round(e, 3)] for s, e in T], dur
 miss = sum(1 for x in align(a, toks) if x is None)
 print("raw %.1fs  tidy %.1fs  speed %.3f  final %.1fs  words %d  unaligned %d" % (
     len(read(raw, SR)) / SR, d0, speed, dur, len(toks), miss))
+

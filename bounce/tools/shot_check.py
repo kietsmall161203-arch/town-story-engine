@@ -139,6 +139,8 @@ def _shot_problems(S, t, cam, subj, others):
         return ["EDGE: %s is behind the camera" % subj.name]
     yv = _dot(rel, up) / (depth * th) / 2            # -0.5..0.5 of frame height
     xv = _dot(rel, right) / (depth * th * ASPECT) / 2
+    if b["top"] < 0.3:                       # gone under the floor on purpose (swallowed): nothing to judge
+        return out
     if abs(yv) > 0.47 or abs(xv) > 0.47:
         out.append("EDGE: %s's head is out of frame" % subj.name)
     elif abs(xv) > 0.36:
